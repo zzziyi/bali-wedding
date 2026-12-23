@@ -1,0 +1,1946 @@
+
+/* ========================================
+   1. Design System
+======================================== */
+
+:root {
+
+    /* Main colour palette */
+
+    --paper: #F5F0E6;
+
+    --lavender: #B6A3C6;
+
+    --lavender-dark: #78628C;
+
+    --lavender-light: #E6DDEB;
+
+    --sea-blue: #91B0C1;
+
+    --sea-light: #DCE7EB;
+
+    --olive: #899779;
+
+    --ink: #38352F;
+
+    --muted: #77796D;
+
+    --border: #DED5C7;
+
+
+    /* Calendar colours */
+
+    --flight-color: #DCE7EB;
+
+    --holiday-color: #E6DDEB;
+
+    --wedding-color: #9B86B4;
+
+
+    /* Form colours */
+
+    --form-background: #FBF8F2;
+
+    --success: #627653;
+
+    --error: #A65F5F;
+
+
+    /* Typography */
+
+    --heading-font: Georgia, "Times New Roman", serif;
+
+    --body-font: "Songti SC", "Noto Serif SC",
+                 "Microsoft YaHei", serif;
+
+
+    /* Layout */
+
+    --page-width: 480px;
+
+}
+
+
+/* ========================================
+   2. Global Styles
+======================================== */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+html {
+
+    margin: 0;
+
+    padding: 0;
+
+    scroll-behavior: smooth;
+
+    -webkit-text-size-adjust: 100%;
+
+}
+
+body {
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #E9E2D8;
+
+    color: var(--ink);
+
+    font-family: var(--body-font);
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+button,
+input,
+textarea {
+
+    font: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+button:disabled {
+
+    cursor: default;
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+
+    outline: 2px solid var(--lavender-dark);
+
+    outline-offset: 3px;
+
+}
+
+a {
+
+    color: var(--lavender-dark);
+
+}
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+#app {
+
+    max-width: var(--page-width);
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    margin: 0 auto;
+
+    background: var(--paper);
+
+}
+
+main {
+
+    padding: 20px 24px 120px;
+
+    padding-bottom: calc(
+        120px + env(safe-area-inset-bottom, 0px)
+    );
+
+}
+
+
+/* ========================================
+   3. Typography
+======================================== */
+
+h1,
+h2,
+h3 {
+
+    font-family: var(--heading-font);
+
+    font-weight: normal;
+
+    color: var(--lavender-dark);
+
+}
+
+h1 {
+
+    font-size: 34px;
+
+    font-style: italic;
+
+    line-height: 1.25;
+
+    margin: 16px 0;
+
+}
+
+h2 {
+
+    font-size: 26px;
+
+    line-height: 1.3;
+
+    margin: 24px 0 16px;
+
+}
+
+h3 {
+
+    font-size: 19px;
+
+    line-height: 1.5;
+
+}
+
+p {
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    overflow-wrap: break-word;
+
+}
+
+.eyebrow {
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: var(--lavender-dark);
+
+}
+
+.subtitle,
+.small-text {
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    color: var(--muted);
+
+}
+
+.subtitle {
+
+    letter-spacing: 1px;
+
+    margin-bottom: 24px;
+
+}
+
+.small-note {
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    color: var(--muted);
+
+    margin: 20px 0;
+
+}
+
+.art-title {
+
+    font-family: var(--heading-font);
+
+    font-size: 30px;
+
+    font-style: italic;
+
+    font-weight: normal;
+
+    text-align: center;
+
+    color: var(--lavender-dark);
+
+}
+
+.section-subtitle {
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    margin-bottom: 24px;
+
+}
+
+.closing-quote {
+
+    font-family: var(--heading-font);
+
+    font-size: 18px;
+
+    font-style: italic;
+
+    color: var(--lavender-dark);
+
+    text-align: center;
+
+    margin-top: 28px;
+
+}
+
+
+/* ========================================
+   4. Opening Screen
+======================================== */
+
+.opening-screen {
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    max-width: var(--page-width);
+
+    margin: 0 auto;
+
+    padding: 40px 24px;
+
+    background: var(--paper);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+}
+
+.opening-screen h1 {
+
+    font-size: 44px;
+
+    margin: 24px 0 10px;
+
+    animation: fadeIn 1.5s ease both;
+
+}
+
+.opening-screen p {
+
+    color: var(--lavender-dark);
+
+}
+
+.opening-decoration {
+
+    font-family: var(--heading-font);
+
+    color: var(--lavender);
+
+    font-size: 46px;
+
+    margin: 32px 0;
+
+    animation: fadeIn 2s ease both;
+
+}
+
+
+/* ========================================
+   5. Buttons
+======================================== */
+
+.primary-button {
+
+    display: inline-block;
+
+    max-width: 100%;
+
+    border: 1px solid var(--lavender-dark);
+
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: var(--lavender-dark);
+
+    padding: 13px 26px;
+
+    margin: 16px 0;
+
+    font-family: var(--heading-font);
+
+    font-size: 14px;
+
+    text-align: center;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+
+}
+
+.primary-button:hover {
+
+    background: var(--lavender-light);
+
+}
+
+.wedding-button {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    margin: 20px 0;
+
+    border: 1px solid var(--lavender-dark);
+
+    border-radius: 6px;
+
+    background: var(--lavender-dark);
+
+    color: #FFFFFF;
+
+    font-family: var(--body-font);
+
+    font-size: 14px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+
+}
+
+.wedding-button:hover {
+
+    background: #68547B;
+
+    border-color: #68547B;
+
+}
+
+.wedding-button:disabled {
+
+    background: #D6CDD9;
+
+    border-color: #D6CDD9;
+
+    color: #746779;
+
+    cursor: default;
+
+}
+
+
+/* ========================================
+   6. Header and Music Button
+======================================== */
+
+.top-bar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 24px;
+
+    padding-top: calc(
+        14px + env(safe-area-inset-top, 0px)
+    );
+
+    color: var(--lavender-dark);
+
+    font-family: var(--heading-font);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+.music-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 36px;
+
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--lavender-dark);
+
+    font-size: 18px;
+
+}
+
+.music-button.playing {
+
+    animation: rotate 8s linear infinite;
+
+}
+
+
+/* ========================================
+   7. Page Navigation and Animation
+======================================== */
+
+.page {
+
+    display: none;
+
+    text-align: center;
+
+}
+
+.page.active {
+
+    display: block;
+
+    animation: fadeIn 0.5s ease both;
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes rotate {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ========================================
+   8. Illustrations
+======================================== */
+
+.illustration {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+
+    min-height: 150px;
+
+    margin: 10px 0 24px;
+
+    border: 1px dashed var(--lavender);
+
+    border-radius: 4px;
+
+    color: var(--lavender-dark);
+
+    font-family: var(--heading-font);
+
+    font-style: italic;
+
+    font-size: 13px;
+
+    overflow: hidden;
+
+}
+
+.cover-art {
+
+    min-height: 300px;
+
+}
+
+.illustration.has-image {
+
+    border: none;
+
+    min-height: 0;
+
+}
+
+.illustration img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+}
+
+
+/* ========================================
+   9. Home Page
+======================================== */
+
+#home h1 {
+
+    font-size: 40px;
+
+    margin: 18px 0;
+
+}
+
+.anniversary {
+
+    font-family: var(--heading-font);
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    color: var(--muted);
+
+}
+
+.romantic-text {
+
+    margin: 24px 0;
+
+    color: var(--lavender-dark);
+
+    font-family: var(--heading-font);
+
+    font-size: 23px;
+
+    font-style: italic;
+
+    line-height: 1.5;
+
+}
+
+.wedding-information h2 {
+
+    font-size: 30px;
+
+    margin-bottom: 12px;
+
+}
+
+.wedding-information p {
+
+    margin: 8px 0;
+
+}
+
+.invitation-message {
+
+    margin: 28px 0 12px;
+
+    padding: 0 10px;
+
+}
+
+.invitation-message p {
+
+    font-size: 14px;
+
+    line-height: 2;
+
+}
+
+
+/* ========================================
+   10. Wedding Countdown
+======================================== */
+
+.countdown {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin: 28px 0;
+
+    padding: 22px 0;
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.countdown strong {
+
+    display: block;
+
+    color: var(--lavender-dark);
+
+    font-family: var(--heading-font);
+
+    font-size: 32px;
+
+    font-weight: normal;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.countdown span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--muted);
+
+    font-family: var(--heading-font);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+/* ========================================
+   11. Itinerary Plan Switch
+======================================== */
+
+.plan-switch {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin: 24px 0;
+
+}
+
+.plan-button {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 16px 8px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+
+}
+
+.plan-button span {
+
+    display: block;
+
+    font-family: var(--heading-font);
+
+    font-size: 16px;
+
+    font-style: italic;
+
+    line-height: 1.4;
+
+}
+
+.plan-button small {
+
+    display: block;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    margin-top: 5px;
+
+}
+
+.plan-button.selected {
+
+    border-color: var(--lavender-dark);
+
+    background: var(--lavender-light);
+
+    color: var(--lavender-dark);
+
+}
+
+
+/* ========================================
+   12. Interactive Calendar
+======================================== */
+
+.calendar {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 5px;
+
+    margin: 24px 0;
+
+}
+
+.weekday {
+
+    font-family: var(--heading-font);
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    text-align: center;
+
+    padding-bottom: 10px;
+
+}
+
+.calendar-empty {
+
+    aspect-ratio: 1;
+
+}
+
+.calendar-day {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-width: 0;
+
+    aspect-ratio: 1;
+
+    padding: 0;
+
+    border: 2px solid transparent;
+
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: var(--ink);
+
+    font-family: var(--heading-font);
+
+    font-size: 14px;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+
+/* Original plan classes */
+
+.calendar-day.full {
+
+    background: var(--lavender-light);
+
+    color: var(--ink);
+
+}
+
+.calendar-day.short {
+
+    background: var(--sea-light);
+
+    color: var(--ink);
+
+}
+
+
+/* Dates without a scheduled activity */
+
+.calendar-day.no-schedule {
+
+    background: transparent;
+
+    color: #A39D95;
+
+}
+
+
+/* Outbound and return flights */
+
+.calendar-day.flight {
+
+    background: var(--flight-color);
+
+    color: var(--ink);
+
+}
+
+
+/* Holiday dates */
+
+.calendar-day.holiday {
+
+    background: var(--holiday-color);
+
+    color: var(--ink);
+
+}
+
+
+/* Wedding date */
+
+.calendar-day.wedding {
+
+    background: var(--wedding-color);
+
+    color: #FFFFFF;
+
+    font-weight: bold;
+
+}
+
+
+/* Currently selected date */
+
+.calendar-day.selected {
+
+    border-color: var(--lavender-dark);
+
+    box-shadow: inset 0 0 0 2px var(--paper);
+
+}
+
+.calendar-day.no-schedule.selected {
+
+    color: var(--lavender-dark);
+
+}
+
+
+/* Calendar legend */
+
+.calendar-legend {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin: 20px 0;
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+}
+
+.calendar-legend span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+.calendar-legend i {
+
+    display: inline-block;
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 3px;
+
+}
+
+.calendar-legend .legend-flight {
+
+    background: var(--flight-color);
+
+}
+
+.calendar-legend .legend-holiday {
+
+    background: var(--holiday-color);
+
+}
+
+.calendar-legend .wedding-dot {
+
+    background: var(--wedding-color);
+
+}
+
+
+/* ========================================
+   13. Daily Itinerary
+======================================== */
+
+.daily-schedule {
+
+    margin-top: 28px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: left;
+
+}
+
+.daily-schedule h2 {
+
+    font-family: var(--heading-font);
+
+    font-size: 29px;
+
+    text-align: center;
+
+    margin-top: 8px;
+
+    margin-bottom: 14px;
+
+}
+
+.daily-schedule h3 {
+
+    text-align: center;
+
+    font-size: 20px;
+
+    margin-bottom: 24px;
+
+}
+
+.day-number {
+
+    font-family: var(--heading-font);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: var(--lavender-dark);
+
+    text-align: center;
+
+    margin-bottom: 4px;
+
+}
+
+.timeline-item {
+
+    display: grid;
+
+    grid-template-columns: 85px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.timeline-time {
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    line-height: 1.8;
+
+    color: var(--lavender-dark);
+
+}
+
+.timeline-title {
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: var(--ink);
+
+}
+
+.timeline-detail {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin: 6px 0 0;
+
+}
+
+
+/* Accommodation and expense notes */
+
+.schedule-summary {
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    background: #EEE8F0;
+
+    border-radius: 6px;
+
+}
+
+.hotel-note {
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: var(--lavender-dark);
+
+    margin: 0 0 10px;
+
+}
+
+.expense-note {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    margin: 0;
+
+}
+
+
+/* ========================================
+   14. Information Pages
+======================================== */
+
+.info-block {
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+
+}
+
+.info-block:last-child {
+
+    border-bottom: none;
+
+}
+
+.info-block h3 {
+
+    color: var(--lavender-dark);
+
+    font-family: var(--heading-font);
+
+    font-size: 19px;
+
+    line-height: 1.5;
+
+    margin: 0 0 10px;
+
+}
+
+.info-block p {
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    margin: 0;
+
+    color: var(--ink);
+
+}
+
+
+/* ========================================
+   15. Dress Code
+======================================== */
+
+.dress-colors {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 20px 0;
+
+}
+
+.dress-colors span {
+
+    display: block;
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(0, 0, 0, 0.06);
+
+}
+
+
+/* ========================================
+   16. RSVP Section
+======================================== */
+
+.rsvp-section {
+
+    max-width: 100%;
+
+    margin: 40px auto 0;
+
+    padding: 30px 0;
+
+    border-top: 1px solid var(--border);
+
+    scroll-margin-top: 24px;
+
+}
+
+.rsvp-section .art-title {
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+
+}
+
+.rsvp-intro {
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 0 8px;
+
+    margin-bottom: 32px;
+
+}
+
+#rsvp-form {
+
+    text-align: left;
+
+}
+
+
+/* ========================================
+   17. RSVP Form Groups
+======================================== */
+
+.form-group {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    border: 0;
+
+    padding: 0;
+
+    margin: 0 0 26px;
+
+}
+
+.form-group > label:not(.radio-option),
+
+.form-group legend {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
+
+    margin-bottom: 14px;
+
+    color: var(--lavender-dark);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.7;
+
+}
+
+
+/* ========================================
+   18. Text Inputs and Textareas
+======================================== */
+
+.rsvp-section input[type="text"],
+
+.rsvp-section textarea {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    background: var(--form-background);
+
+    color: var(--ink);
+
+    font-family: inherit;
+
+    /* Prevent automatic zoom on iPhone */
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    transition: border-color 0.2s ease;
+
+}
+
+.rsvp-section textarea {
+
+    resize: vertical;
+
+}
+
+.rsvp-section input::placeholder,
+
+.rsvp-section textarea::placeholder {
+
+    color: #A39AA5;
+
+    font-size: 14px;
+
+}
+
+.rsvp-section input:focus,
+
+.rsvp-section textarea:focus {
+
+    border-color: var(--lavender-dark);
+
+    outline: 2px solid var(--lavender);
+
+    outline-offset: 1px;
+
+}
+
+
+/* ========================================
+   19. RSVP Radio Options
+======================================== */
+
+.radio-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    margin: 8px 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, 0.22);
+
+    color: var(--ink);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.radio-option input[type="radio"] {
+
+    accent-color: var(--lavender-dark);
+
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+    margin: 0;
+
+}
+
+.radio-option span {
+
+    display: block;
+
+    min-width: 0;
+
+}
+
+.radio-option small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+}
+
+.radio-option:hover {
+
+    border-color: var(--lavender);
+
+}
+
+
+/* Highlight the selected radio option.
+   Browsers without :has() will still show
+   the selected radio button normally. */
+
+.radio-option:has(input:checked) {
+
+    background: var(--lavender-light);
+
+    border-color: var(--lavender-dark);
+
+    color: var(--lavender-dark);
+
+}
+
+
+/* ========================================
+   20. RSVP Feedback
+======================================== */
+
+.rsvp-message {
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+    margin: 14px 0;
+
+    color: var(--muted);
+
+}
+
+.rsvp-message:empty {
+
+    display: none;
+
+}
+
+.rsvp-message.success {
+
+    color: var(--success);
+
+}
+
+.rsvp-message.manual {
+
+    color: var(--lavender-dark);
+
+}
+
+.rsvp-message.error {
+
+    color: var(--error);
+
+}
+
+
+/* RSVP Preview */
+
+#rsvp-preview-container {
+
+    margin: 20px 0;
+
+}
+
+#rsvp-preview-container label {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: var(--lavender-dark);
+
+    margin-bottom: 10px;
+
+}
+
+#rsvp-preview {
+
+    min-height: 260px;
+
+    background: #FCF9F3;
+
+    line-height: 1.9;
+
+}
+
+#rsvp-form .small-note {
+
+    text-align: center;
+
+}
+
+
+/* ========================================
+   21. Fixed Bottom Navigation
+======================================== */
+
+.bottom-nav {
+
+    position: fixed;
+
+    bottom: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+
+    max-width: var(--page-width);
+
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    background: var(--paper);
+
+    border-top: 1px solid var(--border);
+
+    padding: 10px 2px;
+
+    padding-bottom: calc(
+        10px + env(safe-area-inset-bottom, 0px)
+    );
+
+    z-index: 100;
+
+}
+
+.bottom-nav button {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    min-width: 0;
+
+    min-height: 50px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-family: var(--heading-font);
+
+    font-size: 10px;
+
+    line-height: 1.3;
+
+    padding: 4px 0;
+
+}
+
+.bottom-nav button.active {
+
+    color: var(--lavender-dark);
+
+    font-weight: bold;
+
+}
+
+.nav-icon {
+
+    display: block;
+
+    font-size: 23px;
+
+    line-height: 1.2;
+
+    font-weight: normal;
+
+}
+
+.bottom-nav small {
+
+    display: block;
+
+    font-family: var(--body-font);
+
+    font-size: 10px;
+
+    font-weight: normal;
+
+    line-height: 1.4;
+
+}
+
+.bottom-nav button.active::after {
+
+    content: "";
+
+    width: 16px;
+
+    height: 2px;
+
+    margin-top: 2px;
+
+    border-radius: 2px;
+
+    background: var(--lavender-dark);
+
+}
+
+.bottom-nav button:not(.active)::after {
+
+    content: "";
+
+    width: 16px;
+
+    height: 2px;
+
+    margin-top: 2px;
+
+    background: transparent;
+
+}
+
+
+/* ========================================
+   22. Desktop Layout
+======================================== */
+
+@media (min-width: 481px) {
+
+    #app,
+
+    .opening-screen {
+
+        box-shadow: 0 0 40px rgba(70, 55, 45, 0.08);
+
+    }
+
+}
+
+
+/* ========================================
+   23. Small Mobile Screens
+======================================== */
+
+@media (max-width: 380px) {
+
+    main {
+
+        padding-left: 18px;
+
+        padding-right: 18px;
+
+    }
+
+    .top-bar {
+
+        padding-left: 18px;
+
+        padding-right: 18px;
+
+    }
+
+    h1 {
+
+        font-size: 30px;
+
+    }
+
+    #home h1 {
+
+        font-size: 35px;
+
+    }
+
+    .opening-screen h1 {
+
+        font-size: 38px;
+
+    }
+
+    .romantic-text {
+
+        font-size: 21px;
+
+    }
+
+    .countdown strong {
+
+        font-size: 27px;
+
+    }
+
+    .countdown span {
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .calendar {
+
+        gap: 4px;
+
+    }
+
+    .calendar-day {
+
+        font-size: 12px;
+
+    }
+
+    .calendar-legend {
+
+        gap: 10px;
+
+        font-size: 10px;
+
+    }
+
+    .plan-switch {
+
+        gap: 8px;
+
+    }
+
+    .plan-button {
+
+        padding: 14px 5px;
+
+    }
+
+    .plan-button span {
+
+        font-size: 14px;
+
+    }
+
+    .timeline-item {
+
+        grid-template-columns: 75px minmax(0, 1fr);
+
+        gap: 10px;
+
+    }
+
+    .bottom-nav button {
+
+        font-size: 9px;
+
+    }
+
+    .bottom-nav small {
+
+        font-size: 9px;
+
+    }
+
+    .nav-icon {
+
+        font-size: 21px;
+
+    }
+
+    .art-title,
+
+    .rsvp-section .art-title {
+
+        font-size: 27px;
+
+    }
+
+}
+
+
+/* ========================================
+   24. Accessibility
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+
+    *::before,
+
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+/* Opening screen illustration */
+
+.opening-screen {
+    background-color: var(--paper);
+    background-image: url("../assets/images/opening.webp");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
