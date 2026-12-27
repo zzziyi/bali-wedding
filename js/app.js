@@ -102,45 +102,7 @@ document.querySelectorAll("[data-page]")
             const href = element.getAttribute("href");
 
 
-            // Special handling for RSVP links.
-
-            if (href === "#rsvp") {
-
-                event.preventDefault();
-
-                showPage("home");
-
-                requestAnimationFrame(() => {
-
-                    const rsvpSection =
-                        document.getElementById("rsvp");
-
-                    if (rsvpSection) {
-
-                        const reducedMotion =
-                            window.matchMedia(
-                                "(prefers-reduced-motion: reduce)"
-                            ).matches;
-
-                        rsvpSection.scrollIntoView({
-
-                            behavior: reducedMotion
-                                ? "auto"
-                                : "smooth",
-
-                            block: "start"
-
-                        });
-
-                    }
-
-                });
-
-                return;
-
-            }
-
-
+            if (href === "#rsvp") event.preventDefault();
             // Standard navigation
 
             showPage(pageId);
@@ -218,484 +180,110 @@ setInterval(updateCountdown, 1000);
 // 5. Calendar Generation
 // ========================================
 
-function renderCalendar() {
-
-    const calendar =
-        document.getElementById("calendar");
-
-    calendar.replaceChildren();
-
-
-    // Weekday headers
-
-    const weekdays = [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu",
-        "Fri",
-        "Sat",
-        "Sun"
-    ];
-
-
-    weekdays.forEach(day => {
-
-        const label =
-            document.createElement("div");
-
-        label.className = "weekday";
-
-        label.textContent = day;
-
-        calendar.appendChild(label);
-
-    });
-
-
-    // Calendar configuration
-
-    const year = weddingConfig.year;
-
-    const month = weddingConfig.month;
-
-
-    // JavaScript months start at zero.
-
-    const firstDay = new Date(
-        year,
-        month - 1,
-        1
-    );
-
-
-    // Convert Sunday-first to Monday-first.
-
-    const offset =
-        (firstDay.getDay() + 6) % 7;
-
-
-    const daysInMonth = new Date(
-        year,
-        month,
-        0
-    ).getDate();
-
-
-    // Add empty cells before the first day.
-
-    for (let i = 0; i < offset; i++) {
-
-        const emptyCell =
-            document.createElement("div");
-
-        emptyCell.className = "calendar-empty";
-
-        calendar.appendChild(emptyCell);
-
-    }
-
-
-    // Get the currently selected itinerary.
-
-    const itinerary = itineraries[selectedPlan];
-
-
-    // Generate calendar dates.
-
-    for (let day = 1; day <= daysInMonth; day++) {
-
-        const button =
-            document.createElement("button");
-
-        button.type = "button";
-
-        button.className = "calendar-day";
-
-        button.textContent = day;
-
-
-        button.setAttribute(
-            "aria-label",
-            `${year}年${month}月${day}日`
-        );
-
-
-        button.setAttribute(
-            "aria-pressed",
-            String(day === selectedDay)
-        );
-
-
-        // Get activity information for this date.
-
-        const daySchedule = itinerary[day];
-
-
-        if (daySchedule) {
-
-            // Keep the original plan class for compatibility
-            // with the existing CSS.
-
-            button.classList.add(selectedPlan);
-
-
-            // Apply different date categories:
-            // flight, holiday or wedding.
-
-            if (daySchedule.type) {
-
-                button.classList.add(
-                    daySchedule.type
-                );
-
-            }
-
-
-            // Add a heart to the wedding date.
-
-            if (daySchedule.type === "wedding") {
-
-                button.textContent = `♡ ${day}`;
-
-            }
-
-        } else {
-
-            // Dates without a scheduled activity.
-
-            button.classList.add("no-schedule");
-
-        }
-
-
-        // Highlight the selected date.
-
-        if (day === selectedDay) {
-
-            button.classList.add("selected");
-
-        }
-
-
-        // Display daily details when clicked.
-
-        button.addEventListener("click", () => {
-
-            selectedDay = day;
-
-            renderCalendar();
-
-            renderDailySchedule();
-
-            // Restore keyboard focus after rendering.
-
-            const selectedButton = calendar.querySelector(
-                ".calendar-day.selected"
-            );
-
-            if (selectedButton) {
-
-                selectedButton.focus({
-                    preventScroll: true
-                });
-
-            }
-
-        });
-
-
-        calendar.appendChild(button);
-
-    }
-
+const itineraryRoot = document.getElementById("schedule");
+const planButtons = itineraryRoot.querySelectorAll("[data-plan]");
+const {year, month, weddingDay} = weddingConfig;
+const weekNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const padDay = n => String(n).padStart(2,"0");
+const travelDays = plan => Object.keys(itineraries[plan]).map(Number).sort((a,b)=>a-b);
+
+function itNode(tag, text, cls) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
 }
-
-
-// ========================================
-// 6. Daily Schedule
-// ========================================
-
-function renderDailySchedule() {
-
-    const container =
-        document.getElementById("dailySchedule");
-
-
-    const itinerary =
-        itineraries[selectedPlan];
-
-
-    const schedule =
-        itinerary[selectedDay];
-
-
-    container.replaceChildren();
-
-
-    // Find the first day of the current itinerary.
-
-    const itineraryDays =
-        Object.keys(itinerary).map(Number);
-
-
-    const firstTravelDay =
-        Math.min(...itineraryDays);
-
-
-    const dayNumber =
-        selectedDay - firstTravelDay + 1;
-
-
-    // Generate the date heading.
-
-    const heading =
-        document.createElement("h2");
-
-    heading.textContent = `May ${selectedDay}`;
-
-    container.appendChild(heading);
-
-
-    // Display a message if there is no activity.
-
-    if (!schedule) {
-
-        const message =
-            document.createElement("p");
-
-        message.className = "small-note";
-
-        message.textContent =
-            "该日期暂无统一行程安排。";
-
-        container.appendChild(message);
-
-        return;
-
-    }
-
-
-    // Display the itinerary day number.
-
-    const dayLabel =
-        document.createElement("p");
-
-    dayLabel.className = "day-number";
-
-    dayLabel.textContent =
-        `DAY ${dayNumber}`;
-
-    container.insertBefore(
-        dayLabel,
-        heading
-    );
-
-
-    // Activity title
-
-    const title =
-        document.createElement("h3");
-
-    title.textContent =
-        schedule.title;
-
-    container.appendChild(title);
-
-
-    // Generate all activities.
-
-    schedule.events.forEach(event => {
-
-        const item =
-            document.createElement("div");
-
-        item.className =
-            "timeline-item";
-
-
-        // Activity time
-
-        const time =
-            document.createElement("span");
-
-        time.className =
-            "timeline-time";
-
-        time.textContent =
-            event.time;
-
-
-        // Activity content
-
-        const content =
-            document.createElement("div");
-
-
-        const eventTitle =
-            document.createElement("div");
-
-        eventTitle.className =
-            "timeline-title";
-
-        eventTitle.textContent =
-            event.title;
-
-        content.appendChild(eventTitle);
-
-
-        // Only display details when available.
-
-        if (event.detail) {
-
-            const detail =
-                document.createElement("p");
-
-            detail.className =
-                "timeline-detail";
-
-            detail.textContent =
-                event.detail;
-
-            content.appendChild(detail);
-
-        }
-
-
-        item.append(
-            time,
-            content
-        );
-
-
-        container.appendChild(item);
-
-    });
-
-
-    // Accommodation and expense summary
-
-    const summary =
-        document.createElement("div");
-
-    summary.className =
-        "schedule-summary";
-
-
-    // Hotel information
-
-    const hotel =
-        document.createElement("p");
-
-    hotel.className =
-        "hotel-note";
-
-    hotel.textContent =
-        `住宿：${schedule.hotel}`;
-
-
-    // Expense information
-
-    const expenses =
-        document.createElement("p");
-
-    expenses.className =
-        "expense-note";
-
-    expenses.textContent =
-        `费用说明：${schedule.expenses}`;
-
-
-    summary.append(
-        hotel,
-        expenses
-    );
-
-
-    container.appendChild(summary);
-
+function itImage(name) {
+    const img = itNode("img");
+    img.src = "assets/images/itinerary/" + name + ".webp";
+    img.alt = "";
+    return img;
 }
-
-
-// ========================================
-// 7. Itinerary Switching
-// ========================================
-
-const planButtons =
-    document.querySelectorAll(".plan-button");
-
 
 planButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const newPlan = button.dataset.plan;
-
-
-        // Make sure the selected plan exists.
-
-        if (!itineraries[newPlan]) {
-
-            return;
-
-        }
-
-
-        selectedPlan = newPlan;
-
-
-        // Keep the current date if it is available
-        // in the newly selected itinerary.
-
-        if (!itineraries[selectedPlan][selectedDay]) {
-
-            selectedDay =
-                weddingConfig.weddingDay;
-
-        }
-
-
-        // Update the selected plan button.
-
+    const plan = button.dataset.plan;
+    const days = travelDays(plan);
+    const info = itineraryOptions[plan];
+    button.append(itNode("em",info.englishName), itNode("span",info.name),
+        itNode("small",plan==="custom"?info.dates:month+"月"+days[0]+"日 — "+days[days.length-1]+"日 · "+info.duration));
+    button.addEventListener("click",()=>{
+        selectedPlan = plan;
+        if (!itineraries[plan][selectedDay]) selectedDay = weddingDay;
         updatePlanButtons();
-
-
-        // Refresh the calendar and activities.
-
         renderCalendar();
-
         renderDailySchedule();
-
     });
-
 });
-
-
-function updatePlanButtons() {
-
-    planButtons.forEach(button => {
-
-        const active =
-            button.dataset.plan === selectedPlan;
-
-
-        button.classList.toggle(
-            "selected",
-            active
-        );
-
-
-        button.setAttribute(
-            "aria-pressed",
-            String(active)
-        );
-
-    });
-
+function updatePlanButtons(){
+    document.getElementById("custom-note").hidden = selectedPlan !== "custom";
+    planButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.plan===selectedPlan)));
 }
 
+const monthStart = new Date(year,month-1,1);
+document.getElementById("it-month").textContent = monthStart.toLocaleString("en-US",{month:"long",year:"numeric"});
+function renderCalendar(){
+    const grid = document.getElementById("calendar");
+    grid.replaceChildren();
+    weekNames.forEach(name=>grid.append(itNode("span",name)));
+    for(let i=0;i<monthStart.getDay();i++) grid.append(itNode("span"));
+    for(let d=1;d<=new Date(year,month,0).getDate();d++){
+        if(!itineraries[selectedPlan][d]){
+            grid.append(itNode("span",String(d)));
+            continue;
+        }
+        const btn = itNode("button",String(d),d===weddingDay?"it-heart":"it-trip");
+        btn.type="button";
+        btn.setAttribute("aria-label",month+"月"+d+"日 "+itineraries[selectedPlan][d].title);
+        btn.setAttribute("aria-pressed",String(d===selectedDay));
+        btn.setAttribute("aria-controls","dailySchedule");
+        btn.addEventListener("click",()=>{
+            selectedDay=d;
+            grid.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+            renderDailySchedule();
+        });
+        grid.append(btn);
+    }
+}
 
-// ========================================
+function activityArt(title){
+    const icons = [[/早餐/,"coffee"],[/化妆/,"makeup"],[/前往四季|虹桥/,"car"],
+        [/仪式/,"flowers"],[/合影/,"camera"],[/午餐|聚餐|晚宴|Bar/,"dinner"],
+        [/酒店|退房/,"key"],[/度假村|SPA/,"sprig"]];
+    const found=icons.find(([pattern])=>pattern.test(title));
+    if(found) return itImage(found[1]);
+    const plane=itNode("span",null,"it-plane");
+    plane.setAttribute("aria-hidden","true");
+    plane.innerHTML='<svg viewBox="0 0 64 42" width="48" fill="#e6d6ef" stroke="#8f7395" stroke-linejoin="round"><path d="M4 19l5-2 10 4 31-15q12-4 8 3L38 22 30 39l-6 1 3-14-14 4z"/><path d="M25 18L10 8l6-2 21 6z" fill="#fae4ca"/></svg>';
+    return plane;
+}
+function renderDailySchedule(){
+    const box=document.getElementById("dailySchedule");
+    const day=itineraries[selectedPlan][selectedDay];
+    const number=travelDays(selectedPlan).indexOf(selectedDay)+1;
+    const date=new Date(year,month-1,selectedDay);
+    const weekday=date.toLocaleDateString("en-US",{weekday:"long"}).toUpperCase();
+    const heading=itNode("h2","Day "+padDay(number)+" · "+day.title.split("·")[0].trim());
+    const stamp=itNode("div",padDay(month)+"."+padDay(selectedDay)+"　"+weekday+"　星期"+"日一二三四五六"[date.getDay()]);
+    if (selectedPlan === "custom" && selectedDay === 20) {
+        box.replaceChildren(heading,stamp,itNode("div","当天自由安排。","free-day"));
+        return;
+    }
+    const list=itNode("div",null,"it-list");
+    day.events.forEach(event=>{
+        const item=itNode("details");
+        const row=itNode("summary");
+        if(/仪式/.test(event.title)) item.className="it-ceremony";
+        row.append(itNode("span",event.time),activityArt(event.title),itNode("span",event.title));
+        item.append(row,itNode("p",event.detail));
+        list.append(item);
+    });
+    box.replaceChildren(heading,stamp,list);
+    if(day.hotel && day.hotel!=="无住宿安排"){
+        const hotel=itNode("div",null,"it-hotel");
+        hotel.append(itImage("key"),itNode("span","当晚住宿 · "+day.hotel));
+        box.append(hotel);
+    }
+}
 // 8. Information Pages
 // ========================================
 

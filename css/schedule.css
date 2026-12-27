@@ -1,0 +1,63 @@
+/* The Itinerary */
+#app:has(#schedule.active){position:relative;background:#fdf8f2}
+#app:has(#schedule.active) .top-bar{position:absolute;top:env(safe-area-inset-top,0px);right:0;padding:5px;z-index:2}
+#app:has(#schedule.active) .top-bar span{display:none}
+#app:has(#schedule.active) .music-button{background:transparent;border:0}
+main:has(#schedule.active){padding:0 0 calc(110px + env(safe-area-inset-bottom,0px))}
+#schedule{
+ --script:"Pinyon Script","Snell Roundhand",cursive;
+ --gap:clamp(38px,11vw,62px);
+ color:#52375d;
+ font:clamp(13px,3.6vw,16px)/1.65 "Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+ padding-top:calc(30px + env(safe-area-inset-top,0px));
+}
+#schedule button{background:none;border:0;padding:0;color:inherit}
+#schedule img{mix-blend-mode:multiply;height:auto}
+#schedule h1,#schedule h2{font:clamp(30px,8.5vw,42px)/1.3 var(--script);color:#523260;letter-spacing:0;margin:0;text-transform:none}
+#schedule h1{font-size:clamp(40px,11vw,56px)}
+#schedule .it-caption{letter-spacing:.18em;margin:4px 0 14px}
+.it-caption:before,.it-caption:after{content:"";display:inline-block;vertical-align:middle;width:26px;border-top:1px solid #a78aa5;margin:0 12px}
+#schedule .it-cover{display:block;width:93%;margin:auto}
+.it-tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%;margin:var(--gap) 6% 0}
+#schedule .it-tickets button{
+ position:relative;border:1px solid #bca79e;border-radius:7px;background:#fff9f2;padding:6px 0 7px;line-height:1.55;
+ clip-path:polygon(0 6px,6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px))
+}
+#schedule .it-tickets button:focus-visible{outline-offset:-4px}
+#schedule .it-tickets button[aria-pressed=true]{background:linear-gradient(115deg,#f3e8f4,#ead9f0,#f7edf6);border-color:#aa80b1}
+.it-tickets button:before,.it-tickets button:after{content:"";position:absolute;top:52%;left:-8px;width:14px;height:14px;border:1px solid;border-color:inherit;border-radius:50%;background:#fdf8f2}
+.it-tickets button:after{left:auto;right:-8px}
+.it-tickets em{display:block;font:italic clamp(14px,4vw,19px)/1.35 Georgia,serif;margin:0 7% 3px;padding-bottom:4px;border-bottom:1px dashed #bba6b9}
+.it-tickets [aria-pressed=true] em:before{content:"✓ ";font-size:.85em}
+.it-tickets small{display:block;font-size:clamp(11px,3.1vw,14px)}
+#schedule #it-month{display:flex;align-items:center;justify-content:center;gap:5%;margin:var(--gap) 0 12px}
+#it-month:before,#it-month:after{content:"";width:14%;aspect-ratio:2.25;background:url("../assets/images/itinerary/sprig.webp") center/contain no-repeat;mix-blend-mode:multiply}
+#it-month:after{transform:scaleX(-1)}
+#schedule #calendar{width:90%;margin:auto;display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center;font-size:clamp(14px,3.8vw,17px)}
+#calendar>*{display:grid;place-items:center;height:clamp(33px,9.4vw,45px);width:100%}
+#schedule #calendar button{position:relative;isolation:isolate;font-weight:bold}
+#calendar button:before{position:absolute;content:"";z-index:-1;width:30px;height:30px;border-radius:52% 47% 49% 48%;background:radial-gradient(#efdbed,#f6e7f5)}
+#calendar .it-trip[aria-pressed=true]:before{outline:1px solid #906097}
+#calendar button.it-heart:before{width:36px;height:34px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 38'%3E%3Cpath d='M20 36Q-4 18 4 7Q10 -1 20 8Q32 -2 37 9Q42 18 20 36Z' fill='none' stroke='%23cf7e92' stroke-width='2'/%3E%3C/svg%3E")}
+#calendar .it-heart[aria-pressed=false]:before{opacity:.56}
+#dailySchedule{margin:var(--gap) auto 0}
+#dailySchedule h2{margin-bottom:6px}
+.it-list{margin:25px 5% 0}
+.it-list details{position:relative}
+.it-list summary{display:grid;grid-template-columns:28% 28% 44%;align-items:center;text-align:left;min-height:clamp(52px,14vw,70px);cursor:pointer;list-style:none;position:relative;padding:5px 0;font-size:clamp(12px,3.35vw,16px)}
+.it-list summary::-webkit-details-marker{display:none}
+.it-list summary img,.it-plane{width:60%;max-width:74px;justify-self:center;display:grid;place-items:center}
+.it-list summary span:first-child{padding-left:5%;white-space:nowrap}
+.it-list summary span:last-child{padding-left:6%}
+.it-list details:before,.it-list summary:before{content:"";position:absolute;left:28%;top:0;bottom:0;border-left:1px dashed #d4bad8}
+.it-list details:first-child:before,.it-list details:last-child:before{display:none}
+.it-list details:first-child summary:before{top:50%}
+.it-list details:last-child summary:before{bottom:50%}
+.it-list summary:after{content:"";position:absolute;left:28%;top:50%;transform:translate(-40%,-50%);width:5px;height:5px;background:#84578f;border-radius:50%}
+.it-list .it-ceremony summary{background:linear-gradient(90deg,transparent,#f5e7f2 6%,#f5e7f2 94%,transparent) center/100% 76% no-repeat}
+#schedule .it-list details p{font:inherit;color:#755d75;text-align:left;margin:0 4% 0 34%;padding:0 0 12px;font-size:.93em}
+.it-hotel{display:flex;align-items:center;justify-content:center;gap:6%;margin:32px auto 0}
+.it-hotel img{width:19%;max-width:90px}
+#schedule .it-footer{margin-top:var(--gap);letter-spacing:.12em}
+.it-footer img{display:block;margin:0 auto 4px}
+#schedule .it-footer button{display:flex;align-items:center;justify-content:center;gap:12px;background:#80567c;color:white;border-radius:6px;min-height:44px;width:70%;margin:24px auto 0;letter-spacing:.13em}

@@ -77,51 +77,57 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3. Show or Hide Travel Questions
     // ========================================
 
-    function updateTravelFields() {
+    const planInfo = document.getElementById("plan-info");
+    const picker = document.getElementById("stay-picker");
+    const summary = document.getElementById("stay-summary");
+    const choices = Array.from(picker.querySelectorAll('[name="night"]'));
+    const labels = {full:"完整版", custom:"自定义"};
+    const {year, month} = weddingConfig;
 
-        const attendance = form.querySelector(
-            'input[name="attendance"]:checked'
-        )?.value;
-
-
-        // Guests who cannot attend do not need
-        // to select an itinerary or passport status.
-
-        const hideFields =
-            attendance === "no";
-
-
-        travelFields.hidden =
-            hideFields;
-
-
-        // Disabled fields are excluded from validation
-        // and FormData.
-
-        travelFields.querySelectorAll("input")
-            .forEach(input => {
-
-                input.disabled = hideFields;
-
-            });
-
+    function booking(plan) {
+        const custom = plan === "custom";
+        const schedule = custom ? null : itineraries[plan];
+        const days = custom ? [] : Object.keys(schedule).map(Number).sort((a,b)=>a-b);
+        const nights = custom
+            ? choices.filter(c=>c.checked).map(c=>Number(c.value))
+            : days.filter(d=>schedule[d].hotel === weddingConfig.hotel);
+        const info = [];
+        if (!custom) {
+            const first = days[0], last = days[days.length-1];
+            const outbound = schedule[first].events;
+            const meeting = outbound.find(e=>e.title.includes("集合"));
+            const flight = outbound.find(e=>/前往巴厘岛|起飞/.test(e.title));
+            const back = schedule[last].events.find(e=>/搭乘返程|起飞/.test(e.title));
+            const date = d => month+"月"+d+"日";
+            if (meeting) info.push(meeting.title+"："+date(first)+" "+meeting.time);
+            info.push("去程："+date(first)+" "+(flight?.time || "时间待定"));
+            info.push("返程："+date(last)+" "+(back?.time || "时间待定"));
+        }
+        const stay = nights.length
+            ? "需订房："+year+"年"+month+"月"+nights.map(d=>d+"日").join("、")+"晚（共 "+nights.length+" 晚）"
+            : "请选择需要住宿的夜晚";
+        return {info,stay};
     }
 
+    function updateTravelFields() {
+        const hide = form.elements.attendance.value === "no";
+        const plan = form.elements.travelPlan.value;
+        const custom = plan === "custom";
+        travelFields.hidden = hide;
+        picker.hidden = !custom;
+        picker.disabled = hide || !custom;
+        travelFields.querySelectorAll('[name="travelPlan"], select').forEach(el=>el.disabled=hide);
+        planInfo.hidden = custom;
+        const {info,stay} = booking(plan);
+        planInfo.textContent = custom ? "" : "参考行程（暂定，当地时间）\n"+info.join("\n");
+        summary.textContent = stay;
+        choices[0].setCustomValidity(!hide && custom && !choices.some(c=>c.checked)
+            ? "请至少选择一个住宿日期。" : "");
+    }
 
-    attendanceOptions.forEach(option => {
-
-        option.addEventListener(
-            "change",
-            updateTravelFields
-        );
-
-    });
-
-
-
-    // ========================================
-    // 4. Reset Previous RSVP Preview
-    // ========================================
+    travelFields.addEventListener("input", updateTravelFields);
+    form.addEventListener("change", updateTravelFields);
+    window.addEventListener("pageshow", updateTravelFields);
 
     function resetPreview() {
 
@@ -213,42 +219,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (attendance !== "no") {
 
 
-            // Read itinerary data directly from data.js.
-
-            const selectedItinerary =
-                itineraryOptions[travelPlan];
-
-
-            const planName =
-                selectedItinerary?.name || "暂未决定";
-
-
-            const travelDates =
-                selectedItinerary?.dates || "待确认";
-
-
-            const duration =
-                selectedItinerary?.duration;
-
-
-            lines.push(
-                `意向行程：${planName}`
-            );
-
-
-            lines.push(
-                `出行日期：${travelDates}`
-            );
-
-
-            if (duration) {
-
-                lines.push(
-                    `行程时长：${duration}`
-                );
-
+            const {info,stay} = booking(travelPlan);
+            lines.push("意向行程："+labels[travelPlan]);
+            if (info.length) {
+                lines.push("参考行程（暂定）", ...info);
+                lines.push("行程时长："+itineraryOptions[travelPlan].duration);
             }
-
+            lines.push(stay);
 
             lines.push(
                 `护照状态：${passportLabels[passport]}`

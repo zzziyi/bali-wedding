@@ -1,0 +1,26 @@
+#rsvp .stay-box {
+    padding:14px 10px;
+    background:#f7eef5;
+    border-radius:9px;
+    font-size:clamp(13px,3.6vw,16px);
+    line-height:1.8;
+    margin-top:-8px;
+    min-width:0;
+}
+#plan-info {white-space:pre-line;font-variant-numeric:tabular-nums}
+#stay-summary {border-top:1px dashed #cbb5c9;margin-top:10px;padding-top:9px;font-weight:600}
+#rsvp #stay-picker legend {margin:0}
+#rsvp .stay-hint {font-size:.93em;color:#735b72}
+.stay-week {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:10px 0}
+#rsvp .stay-week label {position:relative;text-align:center;color:#99939a;font-size:.93em;font-weight:400}
+#rsvp .stay-week label:has(input) {color:#623d68;cursor:pointer}
+#rsvp .stay-week .night {display:grid;place-items:center;aspect-ratio:1;max-width:40px;margin:4px auto;border-radius:50%;font-size:1.08em}
+#rsvp .stay-week input + .night {box-shadow:inset 0 0 0 1px #ab82aa;background:#fffaf5}
+#rsvp .stay-week input:checked + .night {background:#775080;color:white;font-weight:bold}
+#rsvp .stay-week input:focus-visible + .night {outline:2px solid #54375b;outline-offset:1px}
+#rsvp .stay-week input[type=checkbox] {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+
+#rsvp .plans {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#schedule #custom-note {margin:24px 5% 0;line-height:1.9;color:#704e78}
+#schedule #custom-note[hidden] {display:none}
+#schedule .free-day {margin:24px auto 0;color:#704e78}

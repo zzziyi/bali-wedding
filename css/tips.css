@@ -1,0 +1,58 @@
+#app:has(#tips.active){position:relative;background:#fdf8f2}
+#app:has(#tips.active) .top-bar{position:absolute;top:env(safe-area-inset-top,0px);right:0;padding:5px;z-index:2}
+#app:has(#tips.active) .top-bar span{display:none}
+#app:has(#tips.active) .music-button{background:transparent;border:0}
+main:has(#tips.active){padding:0 0 calc(112px + env(safe-area-inset-bottom,0px))}
+#tips{
+    --hand:"Pinyon Script","Snell Roundhand",cursive;
+    --section-gap:clamp(46px,13vw,64px);
+    --row-gap:clamp(24px,6.8vw,34px);
+    padding-top:calc(36px + env(safe-area-inset-top,0px));
+    font:clamp(13px,3.5vw,16px)/1.75 "Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+    color:#53345e;
+    text-align:center;
+}
+#tips h1,#tips h2{margin:0;font:clamp(34px,10vw,50px)/1.25 var(--hand);letter-spacing:0;color:inherit}
+#tips h2,#tips .tips-caption{display:flex;align-items:center;justify-content:center;gap:4%}
+#tips .tips-caption{font-size:1.1em;letter-spacing:.18em;margin:4px 0 12px}
+#tips h2:before,#tips h2:after,#tips .tips-caption:before,#tips .tips-caption:after{
+    content:"";width:7%;border-top:1px solid #bc97bd
+}
+#tips img{display:block;height:auto;mix-blend-mode:multiply}
+#tips .tips-hero{width:96%;margin:0 auto}
+#tips section{width:89%;margin:var(--section-gap) auto 0}
+#tips .tips-hero+section{margin-top:clamp(32px,9vw,45px)}
+#tips h2{font-size:clamp(29px,8.7vw,42px)}
+#tips h3{font:inherit;color:inherit;font-size:1.17em;font-weight:600;line-height:1.5;letter-spacing:.08em;margin:0 0 4px}
+
+#tips article {
+    display:grid;
+    grid-template-columns:31% minmax(0,1fr);
+    gap:6%;
+    align-items:center;
+    margin-top:var(--row-gap);
+    text-align:left;
+}
+#tips article img {width:100%;max-height:90px;object-fit:contain}
+#tips article p {margin:0;font:inherit;letter-spacing:.02em;color:#55435a;text-align:left}
+#tips button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin:var(--section-gap) auto 0;
+    min-width:58%;
+    min-height:46px;
+    padding:10px 22px;
+    border:0;
+    border-radius:7px;
+    background:#895788;
+    color:white;
+    font:inherit;
+    font-size:1.1em;
+    letter-spacing:.06em;
+}
+@media (max-width:360px) {
+    #tips section {width:92%}
+    #tips article {grid-template-columns:28% minmax(0,1fr);gap:5%}
+}

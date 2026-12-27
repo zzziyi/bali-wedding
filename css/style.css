@@ -323,63 +323,6 @@ p {
    4. Opening Screen
 ======================================== */
 
-.opening-screen {
-
-    min-height: 100vh;
-
-    min-height: 100dvh;
-
-    max-width: var(--page-width);
-
-    margin: 0 auto;
-
-    padding: 40px 24px;
-
-    background: var(--paper);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    align-items: center;
-
-    text-align: center;
-
-}
-
-.opening-screen h1 {
-
-    font-size: 44px;
-
-    margin: 24px 0 10px;
-
-    animation: fadeIn 1.5s ease both;
-
-}
-
-.opening-screen p {
-
-    color: var(--lavender-dark);
-
-}
-
-.opening-decoration {
-
-    font-family: var(--heading-font);
-
-    color: var(--lavender);
-
-    font-size: 46px;
-
-    margin: 32px 0;
-
-    animation: fadeIn 2s ease both;
-
-}
-
-
 /* ========================================
    5. Buttons
 ======================================== */
@@ -1808,11 +1751,7 @@ p {
 
     }
 
-    .opening-screen h1 {
 
-        font-size: 38px;
-
-    }
 
     .romantic-text {
 
@@ -1935,12 +1874,354 @@ p {
 
 }
 
-/* Opening screen illustration */
+/* Opening screen illustration and typography */
+@font-face {
+    font-family: "Pinyon Script";
+    src: url("../assets/fonts/pinyon-script-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+}
 
 .opening-screen {
-    background-color: var(--paper);
-    background-image: url("../assets/images/opening.webp");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+    max-width: var(--page-width);
+    margin: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #fcf5eb;
+    text-align: center;
 }
+
+.invitation-sheet {
+    width: 100%;
+    height: clamp(min(177.68vw,853px),100svh,min(225vw,1080px));
+    background: url("../assets/images/opening.webp") center/100% 100% no-repeat;
+    position: relative;
+    container-type: inline-size;
+}
+
+.invitation-type {
+    position: absolute;
+    left: 2%;
+    width: 90%;
+    top: 52.6%;
+    transform: translateY(-50%);
+    color: #514258;
+    font-family: Georgia,"Times New Roman",serif;
+}
+
+.invitation-type p {
+    margin: 0;
+    line-height: 1.25;
+}
+
+.invitation-type .decade {
+    font-size: 2.65cqw;
+    letter-spacing: .31em;
+    padding-left: .31em;
+}
+
+.invitation-type h1 {
+    font: 400 12.6cqw/1.23 "Pinyon Script","Snell Roundhand",cursive;
+    margin: 3.6cqw 0 1.5cqw;
+    color: #56445e;
+    white-space: nowrap;
+}
+
+.invitation-type h1 span {
+    font: italic .56em Georgia,serif;
+    color: #83708c;
+}
+
+.invitation-type .years {
+    font-size: 3.4cqw;
+    letter-spacing: .16em;
+}
+
+.years i {
+    display: inline-block;
+    vertical-align: middle;
+    width: 7cqw;
+    height: 1px;
+    background: #95859a;
+    margin: 0 1.2cqw;
+}
+
+.invitation-open {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: 0;
+    padding: 2cqw 4cqw;
+    margin-top: 5cqw;
+    color: #59445b;
+    min-height: 44px;
+}
+
+.invitation-open span {
+    font: 400 6.4cqw/1.2 "Pinyon Script","Snell Roundhand",cursive;
+}
+
+.invitation-open small {
+    font: 400 2.9cqw/1.6 "Songti SC","Noto Serif CJK SC",serif;
+    letter-spacing: .16em;
+    margin-top: 1cqw;
+}
+
+.invitation-open::after {
+    content: "";
+    width: 12cqw;
+    border-bottom: 1px solid #99859d;
+    margin-top: 1.7cqw;
+}
+
+.invitation-open:active {
+    opacity: .6;
+}
+
+@media (min-aspect-ratio: 1/2) {
+    .invitation-type h1 {
+        margin: 1.6cqw 0 1cqw;
+    }
+
+    .invitation-open {
+        margin-top: 2cqw;
+        padding-block: 1cqw;
+    }
+
+    .invitation-open::after {
+        margin-top: 1cqw;
+    }
+;
+}
+
+/* Home invitation */
+#app:has(#home.active) {
+    position: relative;
+    background: #fcf6ed;
+}
+#app:has(#home.active) .top-bar {
+    position: absolute;
+    top: env(safe-area-inset-top, 0px);
+    right: 0;
+    padding: 6px;
+    z-index: 2;
+}
+#app:has(#home.active) .top-bar span { display: none; }
+#app:has(#home.active) .music-button {
+    background: transparent;
+    border: 0;
+    color: #796782;
+}
+main:has(#home.active) { padding-top: 0; padding-inline: 0; }
+#home #rsvp { padding-inline: 5%; }
+.home-invite {
+    --script: "Pinyon Script", "Snell Roundhand", cursive;
+    position: relative;
+    isolation: isolate;
+    padding: calc(38px + env(safe-area-inset-top, 0px)) 0 28px;
+    background: #fcf6ed;
+    color: #514258;
+    font: 15px/normal "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+    text-align: center;
+}
+.home-invite::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+    opacity: .075;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+.save-date { font-size: 10px; letter-spacing: 3.6px; }
+#home .home-invite h1 {
+    font: 400 clamp(38px, 13.33vw, 60px)/1.2 var(--script);
+    margin: 12px 0 3px;
+    color: inherit;
+}
+.home-invite i { font: italic .54em Georgia, serif; color: #947fa1; }
+.home-years { font: 13px Georgia, serif; letter-spacing: 2px; }
+.home-invite img {
+    width: 100%;
+    height: auto;
+    margin: -6px 0 3px;
+    mix-blend-mode: multiply;
+    --fade: linear-gradient(transparent, black 23%, black 84%, transparent);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+}
+.home-vow { font: clamp(18px, 6.15vw, 27px) var(--script); color: #745e7d; }
+.home-invite h2 {
+    font: 29px Georgia, serif;
+    letter-spacing: 1px;
+    color: inherit;
+    margin: 23px 0 7px;
+}
+.home-time { font-size: 13px; letter-spacing: 1px; }
+.home-invite h3 {
+    font: 16px "Songti SC", "Noto Serif CJK SC", serif;
+    color: inherit;
+    letter-spacing: 2px;
+    margin: 23px 0 6px;
+}
+.home-invite address { font-size: 14px; color: #746578; }
+.home-clock {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin: 23px 10% 14px;
+    font-size: 23px;
+    font-variant-numeric: tabular-nums;
+}
+.home-clock small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    margin-top: 5px;
+}
+.home-clock b { font: 16px Georgia, serif; color: #ac98b1; margin-top: -17px; }
+.home-note { font-size: 13px; line-height: 1.85; letter-spacing: 1px; margin-bottom: 9px; }
+.home-invite button {
+    font: 25px var(--script);
+    min-height: 44px;
+    color: inherit;
+    padding: 0 12px;
+    background: none;
+    border: none;
+}
+.home-invite button::after {
+    content: "";
+    display: block;
+    width: 54px;
+    margin: 5px auto 0;
+    border-bottom: 1px solid #ac98b1;
+}
+
+/* Shared navigation */
+.bottom-nav {
+    background: #fbf5ec;
+    border-top: 1px solid #ded1cc;
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav .nav-icon { display: none; }
+.bottom-nav button {
+    position: relative;
+    min-height: 65px;
+    font: clamp(11px, 3.33vw, 14px) "Times New Roman", serif;
+    color: #766977;
+}
+.bottom-nav small {
+    font: 10px "Songti SC", "Noto Serif CJK SC", serif;
+    letter-spacing: 1px;
+}
+.bottom-nav button.active { color: #543760; font-weight: 400; }
+.bottom-nav button.active::after,
+.bottom-nav button:not(.active)::after { display: none; }
+.bottom-nav button.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 32px;
+    border-top: 2px solid #92779c;
+}
+
+/* Home — Our Story */
+.our-story {
+    --story-script: "Pinyon Script", "Snell Roundhand", cursive;
+    position: relative;
+    isolation: isolate;
+    background: #fcf6ed;
+    padding: 31px 3.33% 24px;
+    text-align: center;
+}
+
+.our-story::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .075;
+    mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+}
+
+.our-story h2 {
+    margin: 0;
+    color: #514258;
+    font: 46px/1.24 var(--story-script);
+}
+
+.story-years {
+    margin: 3px 0 18px;
+    font: 11px Georgia, serif;
+    letter-spacing: 3px;
+    color: #78637d;
+}
+
+.our-story article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    color: #50434a;
+    font: 13px/1.95 "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+.our-story article:nth-of-type(even) {
+    flex-direction: row-reverse;
+}
+
+.our-story img {
+    width: 41.76%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.our-story article div { width: 57.7%; }
+
+.our-story h3 {
+    margin: 0 0 6px;
+    color: #806689;
+    font: clamp(21px, 6.67vw, 29px)/1.3 var(--story-script);
+}
+
+@media (max-width: 359px) {
+    .our-story article { font-size: 12px; padding: 9px 0; }
+}
+
+/* RSVP */
+.bottom-nav {grid-template-columns:repeat(7,minmax(0,1fr))}
+.bottom-nav button {padding-inline:0; font-size:clamp(10px,3vw,14px)}
+#rsvp {background:#fcf6ed;color:#502f54;padding:24px 0 95px;font:16px/1.55 "Songti SC","Noto Serif CJK SC",serif}
+#rsvp [hidden],#rsvp p:empty {display:none!important}
+#rsvp h2 {font:68px/1.1 "Pinyon Script",cursive;margin:0}
+#rsvp .subtitle {letter-spacing:3px;margin:4px 0 10px}
+#rsvp .subtitle:before,#rsvp .subtitle:after {content:"";display:inline-block;width:32px;border-top:1px solid #ad88a9;vertical-align:middle;margin:0 14px}
+#rsvp img {display:block;width:97%;margin:auto;mix-blend-mode:multiply}
+#rsvp p[lang] {font:italic 18px Georgia,serif;margin:7px auto 24px}
+#rsvp form,#rsvp-travel-fields {display:grid;gap:19px;text-align:left}
+#rsvp form {width:86%;margin:auto;padding:0;grid-template-columns:minmax(0,1fr)}
+#rsvp fieldset,#rsvp legend,#rsvp label {margin:0;padding:0;border:none;min-width:0;display:block;font:inherit}
+#rsvp legend,#rsvp label {font-weight:600}
+#rsvp legend {margin-bottom:7px}
+#rsvp .choices,#rsvp .guest {display:flex;align-items:center;justify-content:space-between}
+#rsvp .choices label,#rsvp #dates label,#rsvp .plans label {font-size:clamp(13px,3.7vw,16px);font-weight:400}
+#rsvp .choices label {display:flex;align-items:center;min-height:36px}
+#rsvp input[type=radio] {width:16px;height:16px;margin:0 5px 0 0;accent-color:#80517e}
+#rsvp input:not([type=radio]),#rsvp select,#rsvp textarea,#rsvp .plans span {display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #ac83a6;background:transparent;color:inherit;line-height:1.5;font-family:inherit;font-weight:400;font-size:16px;border-radius:5px;padding:9px;margin:7px 0 0;min-height:42px}
+#rsvp #guest-name {width:76%;border-width:0 0 1px;border-radius:0;margin:0}
+#rsvp .plans,#rsvp #dates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#rsvp #dates {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-7px}
+#rsvp #dates input {padding:5px;font-size:14px}
+#rsvp .plans label {position:relative}
+#rsvp .plans input {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#rsvp .plans span {margin:0;text-align:center;padding:9px 0;font-size:inherit}
+#rsvp .plans input:checked+span {background:#efdfed}
+#rsvp .plans input:checked+span:before {content:"✓ ";color:#80517e}
+#rsvp .plans input:focus-visible+span {outline:2px solid}
+#rsvp button {background:#81597f;border:0;color:white;border-radius:6px;font:17px/46px serif;width:100%}
+#rsvp small {text-align:center;margin-top:-10px}

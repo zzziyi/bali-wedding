@@ -1,0 +1,15 @@
+#home .home-invite:first-child {padding-bottom:0}
+#home .home-vow {font-size:clamp(17px,5.9vw,27px)}
+#home .home-clock {margin-bottom:0}
+#home .venue {padding:24px 0 50px}
+#home .venue h2 {margin:0 0 12px;letter-spacing:0;font:clamp(40px,11.5vw,54px)/1.22 var(--script)}
+#home .venue img {display:block;width:98%;margin:0 auto 22px;mask-image:none;-webkit-mask-image:none}
+#home .venue time {display:block;font:clamp(19px,5vw,24px)/1.4 Georgia,serif;letter-spacing:.5px}
+#home .venue .home-time {margin:5px 0 0;font-size:15px}
+#home .venue address {margin:5px 10px 0;font:italic clamp(12px,3.45vw,16px)/1.5 Georgia,serif}
+#home .venue .home-note {margin:22px auto;letter-spacing:.04em;font-size:clamp(12px,3.4vw,15px)}
+#home .venue .home-note:before {display:block;content:"";width:36px;border-top:1px solid #bea9c2;margin:0 auto 19px}
+#home .venue-links {display:flex;align-items:center;justify-content:center;gap:4%}
+#home .venue-links button {padding:4px 0;min-width:24%;font:clamp(19px,5.6vw,26px)/1.5 var(--script);cursor:pointer}
+#home .venue-links small {display:block;font:12px/1.8 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:2px;color:#725979}
+#home .venue-links i {height:34px;border-left:1px solid #d9c9d9}

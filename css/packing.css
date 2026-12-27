@@ -1,0 +1,40 @@
+#app:has(#packing.active){position:relative;background:#fdf8f2}
+#app:has(#packing.active) .top-bar{position:absolute;top:env(safe-area-inset-top,0px);right:0;padding:5px;z-index:2}
+#app:has(#packing.active) .top-bar span{display:none}
+#app:has(#packing.active) .music-button{background:transparent;border:0}
+main:has(#packing.active){padding:0 0 calc(112px + env(safe-area-inset-bottom,0px))}
+#packing{
+    --hand:"Pinyon Script","Snell Roundhand",cursive;
+    --section-gap:clamp(42px,12vw,60px);
+    --row-gap:clamp(24px,6.8vw,34px);
+    padding-top:calc(26px + env(safe-area-inset-top,0px));
+    font:clamp(13px,3.5vw,16px)/1.75 "Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+    color:#53345e;
+    text-align:center;
+}
+#packing h1,#packing h2{margin:0;font:clamp(38px,11vw,56px)/1.25 var(--hand);letter-spacing:0;color:inherit}
+#packing h2,#packing .pack-caption{display:flex;align-items:center;justify-content:center;gap:4%}
+#packing .pack-caption{font-size:1.1em;letter-spacing:.18em;margin:4px 0 12px}
+#packing h2:before,#packing h2:after,#packing .pack-caption:before,#packing .pack-caption:after{
+    content:"";width:7%;border-top:1px solid #bc97bd
+}
+#packing img{display:block;height:auto;mix-blend-mode:multiply}
+#packing .pack-hero{width:96%;margin:0 auto}
+#packing section{width:89%;margin:var(--section-gap) auto 0}
+#packing .pack-hero+section{margin-top:clamp(32px,9vw,45px)}
+#packing h2{font-size:clamp(29px,8.7vw,42px)}
+#packing h3{font:inherit;color:inherit;font-size:1.17em;font-weight:600;line-height:1.5;letter-spacing:.08em;margin:0 0 4px}
+#packing .pack-label{margin:4px 0 0;font-weight:400;letter-spacing:.16em}
+#packing .pack-palette{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:22px 2%}
+#packing figure{margin:0}
+#packing figure img{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #ece1d9;mix-blend-mode:normal}
+#packing figcaption{margin-top:8px;letter-spacing:.1em;font-size:1.08em}
+#packing p{font:inherit;color:#55435a;letter-spacing:.02em;text-align:inherit;margin:0}
+#packing article{display:grid;grid-template-columns:37% minmax(0,1fr);gap:7%;align-items:center;text-align:left;margin-top:var(--row-gap)}
+#packing article img{width:100%;max-height:88px;object-fit:contain}
+#packing section:last-of-type article{grid-template-columns:34% minmax(0,1fr)}
+#packing button{font:inherit;font-size:1.1em;letter-spacing:.06em;border:0;background:#895788;color:#fff;border-radius:7px;padding:10px 24px;min-height:46px;min-width:56%;margin:var(--section-gap) auto 0}
+@media(max-width:360px){
+    #packing section{width:92%}
+    #packing article,#packing section:last-of-type article{grid-template-columns:31% minmax(0,1fr);gap:5%}
+}

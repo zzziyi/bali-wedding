@@ -1,0 +1,40 @@
+/* Six destinations, shared across the invitation */
+#app .bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+#app .bottom-nav button{font-size:clamp(11px,3.25vw,14px)}
+#app:has(#prepare.active){position:relative;background:#fdf8f2}
+#app:has(#prepare.active) .top-bar{position:absolute;right:0;top:env(safe-area-inset-top,0px);padding:5px;z-index:2}
+#app:has(#prepare.active) .top-bar span{display:none}
+#app:has(#prepare.active) .music-button{background:none;border:0}
+main:has(#prepare.active){padding:0 0 calc(108px + env(safe-area-inset-bottom,0px))}
+#prepare{
+    --hand:"Pinyon Script","Snell Roundhand",cursive;
+    --ink:#56365d;
+    color:var(--ink);
+    font:clamp(13px,3.48vw,16px)/1.8 "Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+    padding-top:calc(28px + env(safe-area-inset-top,0px));
+}
+#prepare h1,#prepare h2{font:clamp(40px,11vw,56px)/1.25 var(--hand);color:var(--ink);margin:0;letter-spacing:0}
+#prepare h2,.prep-caption{display:flex;justify-content:center;align-items:center;gap:5%}
+.prep-caption{margin:4px 0 12px;letter-spacing:.2em}
+#prepare h2:before,#prepare h2:after,.prep-caption:before,.prep-caption:after{content:"";width:7%;border-top:1px solid #bd98be}
+#prepare .prep-art{display:block;width:96%;height:auto;mix-blend-mode:multiply;margin:auto}
+#prepare h2{font-size:clamp(29px,8.4vw,41px);margin:clamp(44px,12vw,62px) 0 22px}
+#prepare .prep-art+h2{margin-top:clamp(30px,8.7vw,44px)}
+#prepare article{display:grid;grid-template-columns:24% minmax(0,1fr);gap:6%;width:88%;margin:0 auto;text-align:left;align-items:start}
+#prepare article+article{margin-top:clamp(23px,6.5vw,32px)}
+#prepare .prep-icon{width:100%;height:clamp(46px,14vw,68px);object-fit:contain;mix-blend-mode:multiply;margin-top:3px}
+#prepare h3{font:inherit;font-size:1.17em;line-height:1.55;font-weight:600;letter-spacing:.06em;margin:0 0 4px;color:var(--ink)}
+#prepare p,#prepare ul{font:inherit;letter-spacing:0;color:#57465a;text-align:left;padding:0;margin:0;list-style:none;overflow-wrap:anywhere}
+#prepare p+p,#prepare ul{margin-top:7px}
+#prepare li{margin:3px 0}
+#prepare b{color:#663e70;font-weight:600}
+#prepare a{color:#714782;text-decoration:underline;text-underline-offset:3px}
+#prepare .prep-flights a{display:block;margin-top:14px}
+#prepare .prep-flights img{display:block;width:100%;height:auto;margin:6px 0;border-radius:6px}
+#prepare .prep-rate{margin-top:12px;padding:7px 0 7px 10px;border-left:2px solid #ccaed1;font-variant-numeric:tabular-nums}
+#prepare small{display:block;font-size:.91em;margin-top:6px;color:#716474}
+#prepare button{display:flex;align-items:center;gap:12px;justify-content:center;background:#895788;color:white;font:inherit;font-size:1.1em;border:0;border-radius:7px;padding:10px 20px;min-height:46px;min-width:58%;margin:clamp(38px,11vw,56px) auto 0}
+@media(max-width:360px){
+    #prepare article{width:91%;grid-template-columns:21% minmax(0,1fr);gap:5%}
+    #prepare h1{font-size:36px}
+}

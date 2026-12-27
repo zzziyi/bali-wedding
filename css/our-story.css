@@ -1,0 +1,24 @@
+#home .our-story {container-type:inline-size;padding-block:48px}
+#home .our-story article {padding:24px 0;gap:18px}
+#home .our-story article div {min-width:0;line-height:1.95;text-wrap:pretty}
+#home .our-story article img {aspect-ratio:auto;height:auto}
+#home .our-story article.bookend {flex-direction:column}
+#home .our-story .bookend :is(img,div) {width:100%;max-width:620px}
+#home .our-story blockquote {margin:18px auto 0;padding:0;border:0;background:none}
+#home .our-story blockquote p {margin:14px 0;color:#514653;font:14px/2 "Songti SC",serif;text-wrap:balance}
+#home .our-story blockquote p[lang=en] {font:italic 16px/1.6 Georgia,serif;color:#705b76}
+#home .our-story cite {font:13px/1.8 Georgia,serif;color:#796579}
+#home .our-story article:not(.bookend) {
+  display:grid;
+  grid-template-columns:42% minmax(0,1fr);
+  gap:4%;
+  text-align:left;
+  font-size:clamp(13px,3.6cqi,16px);
+  padding-block:clamp(24px,7cqi,48px);
+}
+#home .our-story article:not(.bookend):nth-of-type(even) {grid-template-columns:minmax(0,1fr) 42%}
+#home .our-story article:not(.bookend):nth-of-type(even) img {grid-column:2;grid-row:1}
+#home .our-story article:not(.bookend) img {width:100%;aspect-ratio:1;object-fit:contain}
+#home .our-story article:not(.bookend) div {width:100%;line-height:1.85}
+#home .our-story article:not(.bookend) h3 {text-align:left;font-size:clamp(20px,5.7cqi,30px)}
+#home .our-story .bookend {margin-top:24px;text-align:center}

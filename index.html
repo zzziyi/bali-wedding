@@ -13,6 +13,33 @@
     <title>Jasper & Ziyi | Wedding 2027</title>
 
     <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home-wedding.css">
+    <link rel="stylesheet" href="css/schedule.css">
+    <link rel="stylesheet" href="css/prepare.css">
+    <link rel="stylesheet" href="css/packing.css">
+    <link rel="stylesheet" href="css/tips.css">
+    <link rel="stylesheet" href="css/rsvp-stay.css?v=plans2">
+    <link rel="stylesheet" href="css/our-story.css?v=fate">
+    <style>
+        #home .our-story .story-bridge {
+            max-width: 32em;
+            margin: 24px auto 0;
+            padding: 0 4%;
+            color: #50434a;
+            font: 14px/2 "Songti SC", "Noto Serif CJK SC", serif;
+            text-align: center;
+            text-wrap: pretty;
+        }
+        #home .story-bridge p { margin: 0; font: inherit; }
+        #home .story-bridge p + p { margin-top: 1em; }
+
+        /* 署名与邀请语分隔线之间的留白 */
+        #home .our-story { padding-bottom: 24px; margin-bottom: 0; }
+        #home .our-story article.bookend { padding-bottom: 12px; margin-bottom: 0; }
+        #home .our-story + .home-invite.venue { padding-top: 20px; margin-top: 0; }
+        #home .our-story + .venue > .home-note:first-child { margin-top: 0; }
+        #home .our-story + .venue > .home-note:first-child::before { margin-top: 0; }
+    </style>
 </head>
 
 <body>
@@ -33,26 +60,18 @@
 
     <div id="openingScreen" class="opening-screen">
 
-        <p class="eyebrow">A DECADE OF US</p>
-
-        <h1>Jasper & Ziyi</h1>
-
-        <p>2017 — 2027</p>
-
-        <div class="opening-decoration">✧</div>
-
-        <button id="enterButton"
-                class="primary-button"
-                type="button">
-            Open Invitation
-        </button>
-
-        <p class="small-text">
-            开启我们的婚礼请柬
-        </p>
-
+        <div class="invitation-sheet">
+            <div class="invitation-type">
+                <p class="decade">A DECADE OF US</p>
+                <h1>Jasper <span>&amp;</span> Ziyi</h1>
+                <p class="years">2017 <i></i> 2027</p>
+                <button id="enterButton" type="button" class="invitation-open">
+                    <span>Open Invitation</span>
+                    <small>开启我们的婚礼请柬</small>
+                </button>
+            </div>
+        </div>
     </div>
-
 
     <!-- ========================================
          Main Application
@@ -85,372 +104,112 @@
 
             <section id="home" class="page active">
 
-                <p class="eyebrow">SAVE THE DATE</p>
+                <div class="home-invite">
+                    <div class="save-date">SAVE THE DATE</div>
+                    <h1>Jasper <i>&amp;</i> Ziyi</h1>
+                    <div class="home-years">2017 — 2027</div>
 
-                <h1>Jasper & Ziyi</h1>
+                    <img src="assets/images/cover.webp"
+                         alt="Jasper 和 Ziyi 牵手走过金巴兰海边草坪，朋友们在两旁欢呼">
 
-                <p class="anniversary">2017 — 2027</p>
-
-
-                <!-- Wedding Cover Illustration -->
-
-                <div class="illustration cover-art"
-                     data-image="cover.webp">
-
-                    <span>Wedding Illustration</span>
-
-                </div>
-
-
-                <p class="romantic-text">
-                    Ten years together,<br>
-                    a lifetime to go.
-                </p>
-
-
-                <!-- Wedding Information -->
-
-                <div class="wedding-information">
+                    <div class="home-vow">Love is where now meets forever.</div>
 
                     <h2>21 May 2027</h2>
-
-                    <p>Friday · 星期五</p>
-
-                    <p>16:00–17:00</p>
-
-                    <p>巴厘岛金巴兰四季酒店</p>
-
-                    <p class="small-text">
-                        Four Seasons Resort Bali<br>
-                        at Jimbaran Bay
-                    </p>
-
+                    <div class="home-clock" role="timer" aria-label="婚礼倒计时">
+                        <div><span id="days">00</span><small>DAYS</small></div>
+                        <b aria-hidden="true">·</b>
+                        <div><span id="hours">00</span><small>HOURS</small></div>
+                        <b aria-hidden="true">·</b>
+                        <div><span id="minutes">00</span><small>MINS</small></div>
+                        <b aria-hidden="true">·</b>
+                        <div><span id="seconds">00</span><small>SECS</small></div>
+                    </div>
                 </div>
 
-
-                <!-- Countdown -->
-
-                <div class="countdown">
-
-                    <div>
-                        <strong id="days">00</strong>
-                        <span>DAYS</span>
-                    </div>
-
-                    <div>
-                        <strong id="hours">00</strong>
-                        <span>HOURS</span>
-                    </div>
-
-                    <div>
-                        <strong id="minutes">00</strong>
-                        <span>MINS</span>
-                    </div>
-
-                    <div>
-                        <strong id="seconds">00</strong>
-                        <span>SECS</span>
-                    </div>
-
-                </div>
-
-
-                <!-- Invitation Message -->
-
-                <div class="invitation-message">
-
-                    <p>
-                        在我们相伴十周年的这一天，
-                        我们诚挚地邀请你，
-                        与我们在巴厘岛相见。
-                    </p>
-
-                    <p>
-                        愿与你们共享海风、阳光，
-                        以及属于我们的特别时刻。
-                    </p>
-
-                </div>
-
-
-                <button class="primary-button"
-                        type="button"
-                        data-page="schedule">
-
-                    Explore Our Wedding
-
-                </button>
-
-
-                <!-- ====================================
-                     RSVP FORM
-                ===================================== -->
-
-                <section id="rsvp" class="rsvp-section">
-                    <div class="illustration" data-image="rsvp.webp">
-                     <span>RSVP Illustration</span>
-                    </div>
-                    
-                    <h2 class="art-title">
-                        Will You Join Us?
-                    </h2>
-
-                    <p class="section-subtitle">
-                        赴约回执
-                    </p>
-
-                    <p class="rsvp-intro">
-                        期待与你们在巴厘岛相见。
-                        请于2027年2月底购买机票前，
-                        告知我们你的出行计划。
-                    </p>
-
-
-                    <form id="rsvp-form">
-
-                        <!-- Guest Name -->
-
-                        <div class="form-group">
-
-                            <label for="guest-name">
-                                你的姓名 *
-                            </label>
-
-                            <input
-                                id="guest-name"
-                                name="guestName"
-                                type="text"
-                                placeholder="请输入姓名"
-                                maxlength="50"
-                                required>
-
+                <section class="our-story" aria-labelledby="story-title">
+                    <h2 id="story-title">Our Story</h2>
+                    <article class="fate">
+                        <img src="assets/images/classroom.webp" loading="lazy" alt="小学教室里，Jasper 在看书，紫怡在写作业，后排的同学正聊着天">
+                        <div>
+                            <h3>Fate</h3>
+                            最初的相遇在懵懂的9岁，我们坐在同一间教室，听盛夏的蝉鸣和落雨的声音，到高中又成了同班同学，却不知我们的故事会在几年后开启。
                         </div>
+                    </article>
 
-
-                        <!-- Attendance -->
-
-                        <fieldset class="form-group">
-
-                            <legend>
-                                是否参加婚礼 *
-                            </legend>
-
-                            <label class="radio-option">
-
-                                <input
-                                    type="radio"
-                                    name="attendance"
-                                    value="yes"
-                                    required>
-
-                                当然，海岛见！
-
-                            </label>
-
-                            <label class="radio-option">
-
-                                <input
-                                    type="radio"
-                                    name="attendance"
-                                    value="maybe">
-
-                                还需要确认假期
-
-                            </label>
-
-                            <label class="radio-option">
-
-                                <input
-                                    type="radio"
-                                    name="attendance"
-                                    value="no">
-
-                                很遗憾，无法参加
-
-                            </label>
-
-                        </fieldset>
-
-
-                        <!-- Travel Questions -->
-
-                        <div id="rsvp-travel-fields">
-
-                            <!-- Itinerary Selection -->
-
-                            <fieldset class="form-group">
-
-                                <legend>
-                                    你更倾向于哪种行程？ *
-                                </legend>
-
-                                <label class="radio-option">
-
-                                    <input
-                                        type="radio"
-                                        name="travelPlan"
-                                        value="full"
-                                        required>
-
-                                    <span>
-                                        完整度假版
-
-                                        <small>
-                                            5月18日–22日 · 5天3晚
-                                        </small>
-                                    </span>
-
-                                </label>
-
-                                <label class="radio-option">
-
-                                    <input
-                                        type="radio"
-                                        name="travelPlan"
-                                        value="short">
-
-                                    <span>
-                                        精简度假版
-
-                                        <small>
-                                            5月19日–22日 · 4天2晚
-                                        </small>
-                                    </span>
-
-                                </label>
-
-                                <label class="radio-option">
-
-                                    <input
-                                        type="radio"
-                                        name="travelPlan"
-                                        value="undecided">
-
-                                    暂未决定
-
-                                </label>
-
-                            </fieldset>
-
-
-                            <!-- Passport Status -->
-
-                            <fieldset class="form-group">
-
-                                <legend>
-                                    护照准备情况 *
-                                </legend>
-
-                                <label class="radio-option">
-
-                                    <input
-                                        type="radio"
-                                        name="passport"
-                                        value="ready"
-                                        required>
-
-                                    已持有有效护照
-
-                                </label>
-
-                                <label class="radio-option">
-
-                                    <input
-                                        type="radio"
-                                        name="passport"
-                                        value="renew">
-
-                                    需要办理或更新护照
-
-                                </label>
-
-                                <label class="radio-option">
-
-                                    <input
-                                        type="radio"
-                                        name="passport"
-                                        value="unsure">
-
-                                    尚未检查有效期
-
-                                </label>
-
-                            </fieldset>
-
+                    <article>
+                        <img src="assets/images/university.webp" alt="曼大红砖楼与剑桥叹息桥">
+                        <div>
+                            <h3>Growth &amp; Support</h3>
+                            我们互相支持依偎的身影，从曼大的红砖楼蜿蜒到剑桥的叹息桥，再慢慢流淌到伦敦的泰晤士河畔。
                         </div>
-
-
-                        <!-- Additional Requirements -->
-
-                        <div class="form-group">
-
-                            <label for="guest-note">
-                                其他需要我们了解的事项（选填）
-                            </label>
-
-                            <textarea
-                                id="guest-note"
-                                name="guestNote"
-                                rows="4"
-                                maxlength="500"
-                                placeholder="饮食禁忌、过敏、特殊需求等"></textarea>
-
+                    </article>
+                    <article><img src="assets/images/london.webp" alt="在伦敦并肩玩英雄联盟">
+                        <div>
+                            <h3>Joy</h3>
+                            不管是看电影还是玩游戏，再寻常的事都因对方而重新变得新鲜，不可定义的爱也在我们的回忆中具象到为故事流的泪和赢得游戏时的喜悦。
                         </div>
-
-
-                        <!-- Copy RSVP -->
-
-                        <button type="submit"
-                                class="wedding-button">
-
-                            一键复制赴约回执
-
-                        </button>
-
-
-                        <!-- Feedback Message -->
-
-                        <p id="rsvp-message"
-                           class="rsvp-message"
-                           role="status"
-                           aria-live="polite">
-                        </p>
-
-
-                        <!-- RSVP Preview -->
-
-                        <div id="rsvp-preview-container" hidden>
-
-                            <label for="rsvp-preview">
-                                你的赴约回执
-                            </label>
-
-                            <textarea
-                                id="rsvp-preview"
-                                rows="10"
-                                readonly></textarea>
-
+                    </article>
+                    <article><img src="assets/images/late-night.webp" alt="两人在落地灯旁喝咖啡和奶茶，聊到深夜">
+                        <div>
+                            <h3>Connection</h3>
+                            在一起的时光如此漫长，长到我们花费了生命的三分之一在彼此身上，可又如此短暂，短到在这反复重叠的日子里我们依然不厌其烦地谈天说地。
                         </div>
+                    </article>
+                    <article><img src="assets/images/kamakura.webp" alt="镰仓海边的我们和绿色江之电">
+                        <div>
+                            <h3>Adventure</h3>
+                            我们像航海者去发现新的世界，地图向我们展示一个又一个的天地，那些美好的记忆也代替对方成了我们自己的一部分，历久弥新。
+                        </div>
+                    </article>
+                    <div class="story-bridge">
+                        <p>我们就这样，在不知不觉间，陪彼此走过了几乎整个奥德赛时期。</p>
+                        <p>十年足以让两个少年长成两个大人，也足以让我们在漫长的朝夕相处中，拥有彼此的习惯，保有各自的灵魂。</p>
+                        <p>我们是恋人，是朋友，也是家人。</p>
+                        <p>而关于我们如何相爱，百年前的一位诗人，早已替我们写下了答案。</p>
+                    </div>
 
-
-                        <p class="small-note">
-                            复制后，请打开微信，将回执发送给新人。
-                            本网站不会上传或储存你的填写信息。
-                        </p>
-
-                    </form>
-
-
-                    <p class="closing-quote">
-                        Your presence is our greatest gift.
-                    </p>
-
-                    <p class="small-text">
-                        你们的到来，就是最好的礼物。
-                    </p>
-
+                    <article class="bookend" aria-label="纪伯伦《论婚姻》节选">
+                        
+                        <img src="assets/images/oak-cypress.webp" loading="lazy" alt="橡树与柏树下，紫怡身穿白裙，Jasper 穿着黑色风衣">
+                        <div>
+                            <blockquote>
+                                <p lang="en">And stand together yet not too near together:<br>
+                                For the pillars of the temple stand apart,<br>
+                                And the oak tree and the cypress grow not in each other’s shadow.</p>
+                                <p>并肩而立，却不必靠得太近；<br>
+                                正如神殿的支柱各自挺立，<br>
+                                橡树与柏树，不在彼此的阴影中生长。</p>
+                                <cite>Kahlil Gibran · 纪伯伦<br>On Marriage · 论婚姻</cite>
+                            </blockquote>
+                        </div>
+                    </article>
                 </section>
 
+                <section class="home-invite venue" aria-labelledby="venue-title">
+                    <!-- <h2 id="venue-title">The Wedding</h2> -->
+                     <div class="home-note">
+                        在我们相伴十年的这一天，<br>
+                        我们的故事要翻开新的篇章。<br>
+                        我们诚邀最为重要的您，<br>
+                        飞跃千里，来见证我们的幸福时刻。
+                    </div>
+                    <img src="assets/images/jimbaran.webp" loading="lazy" width="1817" height="866"
+                         alt="沿四季酒店的石阶望向金巴兰湾，鸡蛋花树旁露出巴厘岛茅草屋顶">
+                    <time datetime="2027-05-21">Friday, 21 May 2027</time>
+                    <div class="home-time">16:00 – 17:00</div>
+                    <h3>巴厘岛金巴兰四季酒店</h3>
+                    <address>Four Seasons Resort Bali at Jimbaran Bay</address>
+                    <div class="home-note">
+                        待见面时，会有海风轻拂<br>
+                        替我们拥抱远道而来的你。<br>
+                        在风光旖旎中，见证我们的新程
+                    </div>
+                    <div class="venue-links">
+                        <button type="button" data-page="schedule">Explore Our Wedding<small>查看行程</small></button>
+                        <i aria-hidden="true"></i>
+                        <button type="button" data-page="rsvp">RSVP<small>赴约回执</small></button>
+                    </div>
+                </section>
             </section>
 
 
@@ -458,242 +217,194 @@
                  2. WEDDING SCHEDULE
             ========================================= -->
 
-            <section id="schedule" class="page">
-
-
-                <!-- Schedule Illustration -->
-
-                <div class="illustration"
-                     data-image="schedule.webp">
-
-                    <span>Schedule Illustration</span>
-
+            <section id="schedule" class="page" aria-labelledby="it-title">
+                <h1 id="it-title">The Itinerary</h1>
+                <div class="it-caption">行 程 安 排</div>
+                <img class="it-cover" src="assets/images/itinerary/resort.webp" alt="热带花园与度假酒店泳池">
+                <div class="it-tickets" role="group" aria-label="行程版本">
+                    <button type="button" data-plan="full"></button>
+                    <button type="button" data-plan="custom"></button>
                 </div>
-
-
-                <h1>Wedding Schedule</h1>
-
-                <p class="subtitle">
-                    婚礼行程安排
-                </p>
-
-                <p>
-                    根据你的假期安排，
-                    选择适合你的海岛之旅。
-                </p>
-
-
-                <!-- Itinerary Switch -->
-
-                <div class="plan-switch">
-
-                    <button class="plan-button selected"
-                            type="button"
-                            data-plan="full">
-
-                        <span>The Full Escape</span>
-
-                        <small>完整度假版</small>
-
-                        <small>5月18日–22日</small>
-
-                        <small>5天3晚</small>
-
-                    </button>
-
-
-                    <button class="plan-button"
-                            type="button"
-                            data-plan="short">
-
-                        <span>The Little Escape</span>
-
-                        <small>精简度假版</small>
-
-                        <small>5月19日–22日</small>
-
-                        <small>4天2晚</small>
-
-                    </button>
-
-                </div>
-
-
-                <!-- Calendar -->
-
-                <h2>May 2027</h2>
-
-                <div id="calendar" class="calendar"></div>
-
-
-                <!-- Calendar Legend -->
-
-                <div class="calendar-legend">
-
-                    <span>
-                        <i id="flightLegend"
-                           class="legend-flight"></i>
-                        往返航班
-                    </span>
-
-                    <span>
-                        <i id="planLegend"
-                           class="legend-holiday"></i>
-                        海岛度假
-                    </span>
-
-                    <span>
-                        <i class="wedding-dot"></i>
-                        婚礼日
-                    </span>
-
-                </div>
-
-
-                <!-- Selected Date Details -->
-
-                <div id="dailySchedule"
-                     class="daily-schedule">
-                </div>
-
-
-                <!-- Schedule Notes -->
-
-                <p class="small-note">
-                    以上为暂定行程，具体航班、餐厅及活动安排
-                    将在后续更新。所有时间均为当地时间。
-                </p>
-
-
-                <!-- Link to RSVP -->
-
-                <a href="#rsvp"
-                   data-page="home"
-                   class="wedding-button">
-
-                    RSVP · 填写赴约回执
-
-                </a>
-
+                <div id="custom-note" hidden>请确保 5 月 20 日和 21 日都在巴厘岛。<br>其余日期和往返时间由你自由安排。</div>
+                <h2 id="it-month"></h2>
+                <div id="calendar" aria-labelledby="it-month" role="group"></div>
+                <div id="dailySchedule" aria-live="polite"></div>
+                <footer class="it-footer">
+                    <img src="assets/images/itinerary/letter.webp" width="92" alt="">
+                    <h2>See you in Bali.</h2>
+                    <div>期待与你在巴厘岛相见。</div>
+                    <button type="button" data-page="rsvp"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="M1 2l9 7 9-7"/></svg> RSVP 赴约回执</button>
+                </footer>
             </section>
 
 
-            <!-- ========================================
-                 3. TRAVEL & STAY
-            ========================================= -->
 
-            <section id="travel" class="page">
+            <section id="prepare" class="page" aria-labelledby="prep-title">
+                <h1 id="prep-title">Before You Go</h1>
+                <div class="prep-caption">出 行 准 备</div>
+                <img class="prep-art" src="assets/images/prepare/hero.webp" width="1860" height="845" alt="护照、机票和从上海飞往巴厘岛的爱心航线">
 
-                <div class="illustration"
-                     data-image="travel.webp">
+                <h2>Before Booking</h2>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/rsvp.webp" alt="">
+                    <div>
+                        <h3>赴约确认</h3>
+                        <p>请在购票前通过微信把回执发给我们，最迟请于 2027 年 2 月底前确认。</p>
+                    </div>
+                </article>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/passport.webp" alt="">
+                    <div>
+                        <h3>护照与身份证</h3>
+                        <p>请确认入境时护照有效期至少还剩 6 个月。乘坐国内高铁的朋友，记得带上身份证。</p>
+                    </div>
+                </article>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/flight.webp" alt="">
+                    <div>
+                        <h3>机票预订</h3>
+                        <p>往返机票请参考 Jasper 和 Ziyi 的机票自行预订。</p>
+                        <!-- FLIGHT_REFERENCE 完整版行程
+                        将携程截图裁到只保留航班信息，遮去姓名、票号、订单号和二维码。
+                        把图片存入 assets/images/prepare/，按下方文件名命名。
+                        删除下一段外层的注释标记即可显示。只有一张往返截图时保留一个链接并改标题。
+                        -->
+                        <!--
+                        <div class="prep-flights">
+                            <a href="assets/images/prepare/outbound.jpg" target="_blank" rel="noopener">
+                                去程 · 点击查看大图
+                                <img src="assets/images/prepare/outbound.jpg" alt="Jasper 和 Ziyi 的去程航班" loading="lazy">
+                            </a>
+                            <a href="assets/images/prepare/return.jpg" target="_blank" rel="noopener">
+                                返程 · 点击查看大图
+                                <img src="assets/images/prepare/return.jpg" alt="Jasper 和 Ziyi 的返程航班" loading="lazy">
+                            </a>
+                        </div>
+                        -->
+                    </div>
+                </article>
 
-                    <span>Travel Illustration</span>
+                <h2>Entry &amp; Documents</h2>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/visa.webp" alt="">
+                    <div>
+                        <h3>签证与入境申报</h3>
+                        <p>符合条件的朋友可在出发前在线申请<a href="https://evisa.imigrasi.go.id/" target="_blank" rel="noopener noreferrer">电子落地签（e-VOA）</a>，首次可停留最多 30 天。</p>
+                        <p>抵达前 3 天起可填写 <a href="https://allindonesia.imigrasi.go.id/" target="_blank" rel="noopener noreferrer">All Indonesia 入境申报</a>。建议登机前填好，也可抵达机场后扫码填写。提交后请保存二维码。出发前请再核对官方要求。</p>
+                    </div>
+                </article>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/folder.webp" alt="">
+                    <div>
+                        <h3>出行材料</h3>
+                        <p>备好返程机票、酒店确认单和护照电子备份。</p>
+                    </div>
+                </article>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/insurance.webp" alt="">
+                    <div>
+                        <h3>旅行保险</h3>
+                        <p>建议提前购买涵盖所选活动的境外旅行保险。</p>
+                    </div>
+                </article>
 
-                </div>
-
-
-                <h1>Travel & Stay</h1>
-
-                <p class="subtitle">
-                    机票与住宿
-                </p>
-
-
-                <!-- Generated from data.js -->
-
-                <div id="travelContent"></div>
-
-
-                <p class="closing-quote">
-                    See you in paradise.
-                </p>
-
+                <h2>Island Essentials</h2>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/sim.webp" alt="">
+                    <div>
+                        <h3>网络通信</h3>
+                        <p>提前开通国际漫游，或准备一张当地 SIM 卡。</p>
+                    </div>
+                </article>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/apps.svg" alt="">
+                    <div>
+                        <h3>推荐 App</h3>
+                        <p>出发前可以先下载这些应用。</p>
+                        <ul>
+                            <li><b>Google Maps</b> 查路线、找地点</li>
+                            <li><b>Grab</b> 打车、点外卖</li>
+                            <li><b>ChatGPT 或豆包</b> 翻译、查信息</li>
+                        </ul>
+                    </div>
+                </article>
+                <article>
+                    <img class="prep-icon" src="assets/images/prepare/wallet.webp" alt="">
+                    <div>
+                        <h3>支付方式</h3>
+                        <p>带上支持境外支付的 Visa 银行卡，兑换少量印尼盾现金即可。若银行卡和商户支持，也可以使用 Apple Pay。</p>
+                        <!-- IDR_CNY 汇率仅供估算，临行前可更新 -->
+                        <div class="prep-rate">
+                            1 元人民币 ≈ 2,751 印尼盾<br>
+                            10 万印尼盾 ≈ 36.4 元人民币
+                            <small><a href="https://www.bi.go.id/id/statistik/informasi-kurs/kurs-acuan-non-usd-idr/default.aspx" target="_blank" rel="noopener noreferrer">印尼央行参考汇率</a> · 2026.12.23<br>实际金额以兑换或刷卡时为准。</small>
+                        </div>
+                    </div>
+                </article>
+                <button type="button" data-page="packing">
+                    <svg width="21" height="20" viewBox="0 0 24 22" stroke="currentColor" fill="none" aria-hidden="true"><rect x="1" y="5" width="22" height="16" rx="3"/><path d="M8 5V1h8v4M6 5v16M18 5v16"/></svg>
+                    Packing　行李清单 →
+                </button>
             </section>
-
-
-            <!-- ========================================
-                 4. BEFORE YOU GO
-            ========================================= -->
-
-            <section id="prepare" class="page">
-
-                <div class="illustration"
-                     data-image="prepare.webp">
-
-                    <span>Passport Illustration</span>
-
-                </div>
-
-
-                <h1>Before You Go</h1>
-
-                <p class="subtitle">
-                    出发前的准备
-                </p>
-
-
-                <!-- Generated from data.js -->
-
-                <div id="prepareContent"></div>
-
-
-            </section>
-
 
             <!-- ========================================
                  5. WHAT TO PACK
             ========================================= -->
 
-            <section id="packing" class="page">
+            <section id="packing" class="page" aria-labelledby="pack-title">
+                <h1 id="pack-title">What to Pack</h1>
+                <div class="pack-caption">行 李 清 单</div>
+                <img class="pack-hero" src="assets/images/packing/hero.webp" width="1860" height="845" alt="打开的旅行箱里放着婚礼衣物，旁边是两顶草帽和海岛用品">
 
-                <div class="illustration"
-                     data-image="packing.webp">
+                <section aria-labelledby="pack-dress">
+                    <h2 id="pack-dress">Dress Code</h2>
+                    <h3 class="pack-label">婚 礼 着 装</h3>
+                    <div class="pack-palette">
+                        <figure><img src="assets/images/packing/white.webp" alt=""><figcaption>白色</figcaption></figure>
+                        <figure><img src="assets/images/packing/linen.webp" alt=""><figcaption>亚麻色</figcaption></figure>
+                        <figure><img src="assets/images/packing/beige.webp" alt=""><figcaption>米色</figcaption></figure>
+                    </div>
+                    <p>婚礼当天，请选择以上色系的衣物。<br>草坪婚礼建议穿平底鞋或粗跟鞋。</p>
+                </section>
 
-                    <span>Packing Illustration</span>
+                <section aria-labelledby="pack-island">
+                    <h2 id="pack-island">Island Essentials</h2>
+                    <article>
+                        <img src="assets/images/packing/beach.webp" alt="">
+                        <div><h3>海岛用品</h3>
+                            <p>泳衣、墨镜、遮阳帽、防晒霜、防蚊用品、凉拖和雨伞。</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/images/packing/clothes.webp" alt="">
+                        <div><h3>日常衣物</h3>
+                            <p>轻薄透气的夏装、换洗衣物和舒适的鞋子。</p>
+                        </div>
+                    </article>
+                </section>
 
-                </div>
-
-
-                <h1>What to Pack</h1>
-
-                <p class="subtitle">
-                    建议携带的行李
-                </p>
-
-
-                <!-- Generated from data.js -->
-
-                <div id="packingContent"></div>
-
-
-                <!-- Wedding Dress Code -->
-
-                <h2>Dress Code</h2>
-
-                <p class="small-text">
-                    婚礼着装指南将在后续更新。
-                </p>
-
-                <!--
-                    Dress Code colour palette.
-
-                    Uncomment this section once the wedding
-                    dress code has been confirmed.
-
-                <div class="dress-colors">
-
-                    <span style="background:#B6A3C6"></span>
-
-                    <span style="background:#B8CDD9"></span>
-
-                    <span style="background:#A8B49A"></span>
-
-                    <span style="background:#D9C7B7"></span>
-
-                </div>
-
-                -->
-
+                <section aria-labelledby="pack-extras">
+                    <h2 id="pack-extras">Travel Extras</h2>
+                    <article>
+                        <img src="assets/images/packing/plug.webp" alt="">
+                        <div><h3>电子设备</h3>
+                            <p>转换插头、充电器、充电线和充电宝。乘坐中国境内航班，充电宝须有清晰的 3C 认证标识，否则无法带上飞机。</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/images/packing/medicine.webp" alt="">
+                        <div><h3>常备药品</h3>
+                            <p>Jasper 和紫怡会尽量备好肠胃药、晕车药和晕车贴。如果平时有常用药，记得随身带上就好。</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/images/packing/wallet.webp" alt="">
+                        <div><h3>随身财物</h3>
+                            <p>银行卡和少量印尼盾现金。</p>
+                        </div>
+                    </article>
+                </section>
+                <button type="button" data-page="tips">Tips　温馨提示 →</button>
             </section>
 
 
@@ -701,30 +412,133 @@
                  6. TRAVEL TIPS
             ========================================= -->
 
-            <section id="tips" class="page">
+            <section id="tips" class="page" aria-labelledby="tips-title">
+                <h1 id="tips-title">Little Reminders</h1>
+                <div class="tips-caption">温 馨 提 示</div>
+                <img class="tips-hero" src="assets/images/tips/beach.webp" width="1859" height="846" alt="巴厘岛海滨，朋友们在沙滩上看书、堆沙堡、拍照">
 
-                <div class="illustration"
-                     data-image="tips.webp">
+                <section aria-labelledby="tips-island">
+                    <h2 id="tips-island">Island Life</h2>
+                    <article>
+                        <img src="assets/images/tips/water.webp" alt="">
+                        <div>
+                            <h3>饮食安全</h3>
+                            <p>请喝密封瓶装水，尽量选择新鲜煮熟的食物。</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/images/tips/sun.webp" alt="">
+                        <div>
+                            <h3>天气与防晒</h3>
+                            <p>海边日晒强，记得防晒、补水，也别忘了带伞。</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/images/tips/spray.webp" alt="">
+                        <div>
+                            <h3>防蚊提醒</h3>
+                            <p>傍晚外出时，记得喷好防蚊液。</p>
+                        </div>
+                    </article>
+                </section>
 
-                    <span>Island Illustration</span>
+                <section aria-labelledby="tips-out">
+                    <h2 id="tips-out">Out &amp; About</h2>
+                    <article>
+                        <img src="assets/images/tips/van.webp" alt="">
+                        <div>
+                            <h3>出行安排</h3>
+                            <p>集体出行由我们安排车辆，自由活动时可以用 Grab 叫车。</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/images/tips/buoy.webp" alt="">
+                        <div>
+                            <h3>海边安全</h3>
+                            <p>留意海滩警示旗和离岸流，听从救生员指引。</p>
+                        </div>
+                    </article>
+                </section>
 
-                </div>
+                <section aria-labelledby="tips-contact">
+                    <h2 id="tips-contact">Stay in Touch</h2>
+                    <article>
+                        <img src="assets/images/tips/chat.webp" alt="">
+                        <div>
+                            <h3>宾客微信群</h3>
+                            <p>出发前我们会建一个微信群，大家有事直接在群里说就好。</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/images/tips/phone.webp" alt="">
+                        <div>
+                            <h3>紧急联系</h3>
+                            <p>紧急情况请先联系当地急救或报警，别等群里回复。我们会提前把常用电话发到群里。</p>
+                        </div>
+                    </article>
+                </section>
 
-
-                <h1>A Few Tips</h1>
-
-                <p class="subtitle">
-                    海岛旅行小贴士
-                </p>
-
-
-                <!-- Generated from data.js -->
-
-                <div id="tipsContent"></div>
-
-
+                <button type="button" data-page="rsvp">
+                    <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" aria-hidden="true">
+                        <rect x="1" y="1" width="20" height="16" rx="2"/>
+                        <path d="M2 2l9 8 9-8"/>
+                    </svg>
+                    RSVP　赴约回执 →
+                </button>
             </section>
 
+        <section class="page" id="rsvp">
+    <h2>RSVP</h2>
+    <div class="subtitle">赴 约 回 执</div>
+    <img src="assets/images/rsvp.webp" alt="海边草坪上系着淡紫色丝带的两把白椅">
+    <p lang="en">We’ve saved you a seat.</p>
+    <form id="rsvp-form">
+        <label class="guest">姓名<input id="guest-name" name="guestName" autocomplete="name" placeholder="请输入姓名" required></label>
+        <fieldset><legend>是否赴约</legend>
+            <div class="choices">
+                <label><input type="radio" name="attendance" value="yes" checked>确定参加</label>
+                <label><input type="radio" name="attendance" value="maybe">尚待确认</label>
+                <label><input type="radio" name="attendance" value="no">无法参加</label>
+            </div>
+        </fieldset>
+        <div id="rsvp-travel-fields">
+            <fieldset><legend>意向行程</legend>
+                <div class="plans">
+                    <label><input type="radio" name="travelPlan" value="full" checked><span>完整版</span></label>
+                    <label><input type="radio" name="travelPlan" value="custom"><span>自定义</span></label>
+                </div>
+            </fieldset>
+            <div class="stay-box">
+                <div id="plan-info"></div>
+                <fieldset id="stay-picker" hidden disabled>
+                    <legend>住宿日期 · 2027 年 5 月</legend>
+                    <div class="stay-hint">请在 5 月 20 日和 21 日两天都留在巴厘岛。<br>请选择需要我们订房的夜晚，可多选。</div>
+                    <div class="stay-week">
+                        <label><span>周一</span><span class="night">17</span></label>
+                        <label><span>周二</span><span class="night">18</span></label>
+                        <label><span>周三</span><input type="checkbox" name="night" value="19" aria-label="5月19日晚"><span class="night">19</span></label>
+                        <label><span>周四</span><input type="checkbox" name="night" value="20" aria-label="5月20日晚"><span class="night">20</span></label>
+                        <label><span>周五</span><input type="checkbox" name="night" value="21" aria-label="5月21日晚"><span class="night">21</span></label>
+                        <label><span>周六</span><span class="night">22</span></label>
+                        <label><span>周日</span><span class="night">23</span></label>
+                    </div>
+                </fieldset>
+                <div id="stay-summary" aria-live="polite"></div>
+            </div>
+            <label>护照状态<select name="passport" required>
+                <option value="">请选择护照状态</option>
+                <option value="ready">已持有有效护照</option>
+                <option value="renew">需要办理或更新护照</option>
+                <option value="unsure">尚未检查有效期</option>
+            </select></label>
+        </div>
+        <label>其他需求（选填）<textarea name="guestNote" rows="3" placeholder="如饮食忌口、过敏或其他需要我们留意的事"></textarea></label>
+        <button type="submit">✉　 一键复制回执</button>
+        <small>复制后，请粘贴到微信发给我们。</small>
+        <p id="rsvp-message" role="status"></p>
+        <div id="rsvp-preview-container" hidden><label>回执预览<textarea id="rsvp-preview" rows="12" readonly></textarea></label></div>
+    </form>
+</section>
         </main>
 
 
@@ -760,24 +574,12 @@
             </button>
 
 
-            <button data-page="travel"
-                    type="button">
-
-                <span class="nav-icon">✈</span>
-
-                Travel
-
-                <small>交通</small>
-
-            </button>
-
-
             <button data-page="prepare"
                     type="button">
 
                 <span class="nav-icon">▤</span>
 
-                Essentials
+                Prepare
 
                 <small>准备</small>
 
@@ -803,10 +605,11 @@
 
                 Tips
 
-                <small>指南</small>
+                <small>贴士</small>
 
             </button>
 
+        <button type="button" data-page="rsvp">RSVP<small>回执</small></button>
         </nav>
 
     </div>
@@ -817,11 +620,11 @@
          Keep this loading order
     ========================================= -->
 
-    <script src="js/data.js" defer></script>
+    <script src="js/data.js?v=plans2" defer></script>
 
-    <script src="js/app.js" defer></script>
+    <script src="js/app.js?v=plans2" defer></script>
 
-    <script src="js/rsvp.js" defer></script>
+    <script src="js/rsvp.js?v=plans2" defer></script>
 
 </body>
 

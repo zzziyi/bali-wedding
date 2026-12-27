@@ -30,17 +30,16 @@ const weddingConfig = {
 
 const itineraryOptions = {
     full: {
-        name: "完整度假版",
+        name: "完整版",
         englishName: "The Full Escape",
-        duration: "5天3晚",
+        duration: "5天4晚",
         dates: "2027年5月18日–22日"
     },
 
-    short: {
-        name: "精简度假版",
-        englishName: "The Little Escape",
-        duration: "4天2晚",
-        dates: "2027年5月19日–22日"
+    custom: {
+        name: "自定义",
+        englishName: "Your Own Plan",
+        dates: "5月20日、21日"
     }
 };
 
@@ -244,73 +243,9 @@ const itineraries = {
     },
 
 
-    // ESSENTIAL EXPERIENCE
-    // 19 May - 22 May
-
-    short: {
-
-        19: {
-            title: "Departure · 启程",
-            type: "flight",
-
-            events: [
-                {
-                    time: "22:05",
-                    title: "上海虹桥出发，前往巴厘岛",
-                    detail: "暂定航班，次日抵达"
-                }
-            ],
-
-            hotel: "夜间航班",
-
-            expenses: "非学生宾客机票及国内高铁自费。学生宾客往返机票由新人承担。"
-        },
-
-        20: {
-            title: "Arrival · 抵达巴厘岛",
-            type: "holiday",
-
-            events: [
-                {
-                    time: "07:35",
-                    title: "预计抵达巴厘岛机场",
-                    detail: "DPS 国际机场"
-                },
-                {
-                    time: "10:00",
-                    title: "预计完成入境手续",
-                    detail: "统一安排接机"
-                },
-                {
-                    time: "11:00",
-                    title: "抵达 AYANA 林畔酒店",
-                    detail: "办理入住手续或寄存行李"
-                },
-                {
-                    time: "12:00",
-                    title: "午餐",
-                    detail: "餐厅待确认"
-                },
-                {
-                    time: "下午",
-                    title: "水疗 SPA 及度假村休闲",
-                    detail: "具体 SPA 项目及预约时间待确认"
-                },
-                {
-                    time: "晚上",
-                    title: "亲友聚餐",
-                    detail: "餐厅待确认"
-                }
-            ],
-
-            hotel: weddingConfig.hotel,
-
-            expenses: "机场接送、住宿、正餐及水疗 SPA 由新人承担。"
-        },
-
-        21: weddingDaySchedule,
-
-        22: departureSchedule
+    custom: {
+        20: { title: "Free Day · 自由安排", events: [] },
+        21: weddingDaySchedule
     }
 };
 
@@ -326,11 +261,11 @@ const pageContent = {
     travel: [
         {
             title: "Flights · 机票",
-            text: "完整版于5月18日出发，精简版于5月19日出发，均于5月22日返程。具体航班号、起降时间及购票信息预计于2027年2月底确认，请等待新人通知后再购买机票。"
+            text: "完整版为5月18日至22日，自定义行程请留出5月20日和21日。具体航班号、起降时间及购票信息预计于2027年2月底确认，请等待新人通知后再购买机票。"
         },
         {
             title: "Accommodation · 住宿",
-            text: "行程期间入住 AYANA 林畔酒店。完整版入住3晚（5月19日–22日），精简版入住2晚（5月20日–22日）。酒店由新人统一安排及承担，无需自行预订。"
+            text: "行程期间入住 AYANA 林畔酒店。完整版入住3晚（5月19日–22日），自定义行程按回执所选日期安排住宿。酒店由新人统一安排及承担，无需自行预订。"
         },
         {
             title: "Transfers · 交通",
